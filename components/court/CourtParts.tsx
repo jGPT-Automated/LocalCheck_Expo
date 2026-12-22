@@ -7,6 +7,7 @@ import {
   AccessibilityInfo,
   ActivityIndicator,
   Animated,
+  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -446,10 +447,12 @@ const styles = StyleSheet.create({
   titleChoice: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 },
   selectableTitle: { flex: 1, minWidth: 0 },
   titleName: {
-    // Oswald's line box carries more space above the caps than below; this
-    // evens the ink gaps above and below the name (measured: 14pt vs 11.5pt).
-    marginTop: -1.25,
-    marginBottom: 1.25,
+    // Web CSS splits Oswald's leading evenly; iOS CoreText pins the baseline
+    // 0.289*fontSize above the bottom when lineHeight < emHeight (1.482*fs).
+    // Measured on Build 48 iPhone Pro: sport->name 8.5pt vs name->city 19.6pt.
+    ...(Platform.OS === "ios"
+      ? { transform: [{ translateY: 5 }] }
+      : { marginTop: -1.25, marginBottom: 1.25 }),
     fontFamily: Typography.headingBold,
     fontSize: 30,
     lineHeight: 33,
@@ -459,7 +462,12 @@ const styles = StyleSheet.create({
     textShadowColor: Colors.sheet,
     textShadowRadius: 6,
   },
-  titleNamePage: { fontSize: 34, lineHeight: 37, letterSpacing: -1.1 },
+  titleNamePage: {
+    fontSize: 34,
+    lineHeight: 37,
+    letterSpacing: -1.1,
+    ...(Platform.OS === "ios" ? { transform: [{ translateY: 5 }] } : {}),
+  },
   titlePlace: { fontFamily: Typography.bodyMedium, fontSize: 11, color: Colors.textSecondary },
   // Reserve the same column before/after check-in, including four-digit counts.
   liveBlock: { width: 88, flexShrink: 0, alignItems: "center", justifyContent: "center" },
@@ -470,9 +478,25 @@ const styles = StyleSheet.create({
   liveArt: { position: "absolute", width: CourtArtGeometry.width, height: CourtArtGeometry.height,
     top: "50%", marginTop: -CourtArtGeometry.circleY,
     left: "50%", marginLeft: -CourtArtGeometry.circleX },
-  // Oswald numeral ink sits ~2pt below its line-box center at these sizes.
-  liveValue: { width: "100%", textAlign: "center", fontFamily: Typography.headingBold, fontSize: 40, lineHeight: 42, letterSpacing: -1.2, color: Colors.text, fontVariant: ["tabular-nums"], transform: [{ translateY: -2 }] },
-  liveValuePage: { fontSize: 46, lineHeight: 48, letterSpacing: -1.4 },
+  // Measured on Build 48 iPhone Pro: with translateY -2 the numeral sat 7.7pt
+  // above the circle center because CoreText keeps Oswald's full descender.
+  liveValue: {
+    width: "100%",
+    textAlign: "center",
+    fontFamily: Typography.headingBold,
+    fontSize: 40,
+    lineHeight: 42,
+    letterSpacing: -1.2,
+    color: Colors.text,
+    fontVariant: ["tabular-nums"],
+    transform: [{ translateY: Platform.OS === "ios" ? 5.5 : -2 }],
+  },
+  liveValuePage: {
+    fontSize: 46,
+    lineHeight: 48,
+    letterSpacing: -1.4,
+    transform: [{ translateY: Platform.OS === "ios" ? 6.5 : -2 }],
+  },
   liveValueOn: { color: Colors.liveInk },
   liveLabelRow: { flexDirection: "row", alignItems: "center", gap: 5, marginTop: Space.xs },
   liveLabel: { fontFamily: Typography.bodyBold, fontSize: FontSizes.xs, letterSpacing: 1.2, textTransform: "uppercase", color: Colors.textSecondary },

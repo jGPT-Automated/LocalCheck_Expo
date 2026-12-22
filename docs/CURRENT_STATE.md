@@ -1,11 +1,27 @@
 # Current state
 
+## December 22 (follow-up) — iOS court header vertical alignment fix
+
+**Build 48 (`1.0.4 (48)`, run `51160784366`, commit `100c639`)** succeeded and
+is **tested on device** (Jesse's iPhone screenshots). Real iOS screenshots
+revealed a CoreText vs CSS `Oswald_700Bold` metric mismatch hidden from web
+captures: on Build 48, `sport -> name` measured `~8.5pt` vs `name -> city`
+`~19.6pt`, and the live numeral (`0`) sat `~7.7pt` above the free-throw circle
+center (with web's `marginTop: -1.25` and `translateY: -2` making it worse).
+
+**On branch `codex/fix-ios-court-header-alignment` (JS-only, OTA-ready for
+Build 48):** `components/court/CourtParts.tsx` keeps web unchanged and applies
+iOS-only `transform: [{ translateY }]` compensation (`+5` on `titleName` /
+`titleNamePage`, `+5.5` on `liveValue`, `+6.5` on `liveValuePage`). No backend
+or native config change. Verify via the PR's Expo Go iOS QR before merging and
+publishing a production OTA (`1.0.4`).
+
 ## December 22 — UI consistency pass and App Store config fix
 
-**On branch `codex/ui-consistency-release` (no backend changes).** Consolidates
-the pure UI work from PR #93 through `dfc9b39` (excluding its later saved-courts
-migration/service commits `5d69fa2`–`2273608`) plus remaining layout and native
-config fixes:
+**Merged to `main` (`100c639`, PR #94) and built in TestFlight Build 48.**
+Consolidates the pure UI work from PR #93 through `dfc9b39` (excluding its later
+saved-courts migration/service commits `5d69fa2`–`2273608`) plus remaining
+layout and native config fixes:
 
 - Shared court heroes, Explore cards/sections, fitted names/counts, centered
   numeral circle, and stable `CourtSheetHost` snap handling.

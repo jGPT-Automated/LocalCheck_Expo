@@ -1,6 +1,17 @@
 # Feedback & polish tracker
 
-## December 22 — UI consistency pass (`codex/ui-consistency-release`, no backend)
+## December 22 (Build 48 device review) — iOS court header alignment (`codex/fix-ios-court-header-alignment`)
+
+- ✅ Fixed iOS CoreText `Oswald_700Bold` vertical offset in `CourtTitleRow`
+  (`components/court/CourtParts.tsx`): court name `translateY: +5` (evens
+  `sport -> name` and `name -> city`), live numeral `translateY: +5.5` card /
+  `+6.5` page (centers inside circle). Web geometry unchanged. JS-only (OTA
+  compatible with Build 48 `1.0.4`).
+- ⬜ Observed on Build 48 `Court Detail → Players`: `6 JESSE` sits directly
+  above the pinned `6 You` row when the viewer is already in view (not changed
+  in this slice).
+
+## December 22 — UI consistency pass (`100c639`, PR #94, Build 48)
 
 - ✅ Explore heroes/cards, fitted names/counts, centered numeral circle, and
   stable `CourtSheetHost` snap behavior (from PR #93 `dfc9b39`).

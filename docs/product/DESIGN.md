@@ -2,6 +2,11 @@
 
 ## December 22 — compact consistency rules
 
+- `CourtTitleRow` (`components/court/CourtParts.tsx`) compensates separately
+  for Web CSS vs iOS CoreText `Oswald_700Bold` metrics when `lineHeight` is
+  tighter than `1.482 * fontSize`: iOS uses `translateY: +5` on `titleName` /
+  `titleNamePage` and `+5.5` / `+6.5` on `liveValue` / `liveValuePage`; web
+  keeps `marginTop: -1.25 / marginBottom: 1.25` and `translateY: -2`.
 - `SettingsRow` (`components/ui/SettingsRow.tsx`) owns main Settings rows using
   compact 12pt labels (`TextStyles.label`) and 11pt supporting text
   (`TextStyles.caption`), intrinsic native Switch width, and white enabled thumb
