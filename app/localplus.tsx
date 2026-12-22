@@ -269,11 +269,11 @@ export default function LocalPlusScreen() {
               {renewalDisclosure(pkg ? planPrice(pkg) : null, plan)}
             </Text>
             <View style={styles.legalLinks}>
-              <Pressable accessibilityRole="link" hitSlop={12} onPress={() => void Linking.openURL(TERMS_URL)}>
+              <Pressable accessibilityRole="link" hitSlop={15} onPress={() => void Linking.openURL(TERMS_URL)}>
                 <Text style={styles.legalLink}>Terms of Use</Text>
               </Pressable>
               <Text style={styles.legalDot}>·</Text>
-              <Pressable accessibilityRole="link" hitSlop={12} onPress={() => void Linking.openURL(PRIVACY_URL)}>
+              <Pressable accessibilityRole="link" hitSlop={15} onPress={() => void Linking.openURL(PRIVACY_URL)}>
                 <Text style={styles.legalLink}>Privacy Policy</Text>
               </Pressable>
             </View>
@@ -292,7 +292,7 @@ export default function LocalPlusScreen() {
             <Pressable
               accessibilityRole="button"
               disabled={restoring}
-              hitSlop={10}
+              hitSlop={15}
               onPress={() => void handleRestore()}
               style={({ pressed }) => [pressed && styles.linkPressed]}
             >
@@ -303,7 +303,7 @@ export default function LocalPlusScreen() {
             <View style={styles.footerDivider} />
             <Pressable
               accessibilityRole="button"
-              hitSlop={10}
+              hitSlop={15}
               onPress={() => void handleRedeemOfferCode()}
               style={({ pressed }) => [pressed && styles.linkPressed]}
             >

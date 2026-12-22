@@ -1,5 +1,21 @@
 # Release and rollback
 
+## December 22 — UI consistency + `app.json` native config (TestFlight build)
+
+**Native config change (requires a new TestFlight build, not OTA):** `app.json`
+removes invalid `ios.buildProperties.privacyManifestAggregationEnabled` (fails
+`expo-doctor`) and completes `ios.privacyManifests.NSPrivacyCollectedDataTypes`
+(`EmailAddress`, `Name`, `UserID`, `PurchaseHistory`, `DeviceID`,
+`OtherUserContent`, all linked, not tracking, app functionality). Runtime
+version remains `1.0.4` (SDK 54). App Store Connect's App Privacy answers must
+match before public App Store submission.
+
+Prior `Release iOS to TestFlight` run `44009490572` (Nov 17) built EAS build 47
+(`503483af-c263-4d40-97cc-7dfde6648c9a`, `1.0.4`) successfully but failed
+submission (`de92702c-b18a-4b39-9e9a-3ff48d3a9a9c`) on a missing/expired Apple
+agreement. Jesse accepted the pending agreements on Dec 22, unblocking
+submission for the next TestFlight run triggered from `main`.
+
 ## November 17 — #92 phone-update authorization
 
 Jesse explicitly requested merging #92 and publishing its OTA. The candidate

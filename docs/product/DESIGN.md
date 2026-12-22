@@ -1,5 +1,24 @@
 # LocalCheck Design System
 
+## December 22 — compact consistency rules
+
+- `SettingsRow` (`components/ui/SettingsRow.tsx`) owns main Settings rows using
+  compact 12pt labels (`TextStyles.label`) and 11pt supporting text
+  (`TextStyles.caption`), intrinsic native Switch width, and white enabled thumb
+  on web and native (matching `AutoCheckInSettingsSheet`).
+- Shared court heroes (`CourtTitleRow`, `CourtListItem`, `CourtArt`,
+  `CourtName`) align numeral ink inside the circle with `ON COURT` below it,
+  keep equal Explore card heights and matching `LOCAL LIST`/market headings,
+  and let `CourtSheetHost` own measured snap updates.
+- `LocalListCards` attaches default/remove controls directly to each court
+  card. `ProfileHero` and `ActivityRow` keep long full court names readable.
+  Home and expanded drawer distribute Here Now players across equal columns.
+  Friends and Inbox share the same search frame rhythm; notification timestamps
+  share the title baseline.
+- Schedule (`app/(tabs)/schedule.tsx`) scrolls the heatmap to the current hour
+  window on focus/layout on both web and native. LocalPlus text links keep
+  compact typography with `hitSlop={15}` for 44pt vertical touch reach.
+
 ## November 17 — action feedback and wrapped court titles
 
 Jesse removed the temporary drop-down action banners. Existing useToast calls

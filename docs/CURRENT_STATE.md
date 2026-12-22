@@ -1,5 +1,34 @@
 # Current state
 
+## December 22 — UI consistency pass and App Store config fix
+
+**On branch `codex/ui-consistency-release` (no backend changes).** Consolidates
+the pure UI work from PR #93 through `dfc9b39` (excluding its later saved-courts
+migration/service commits `5d69fa2`–`2273608`) plus remaining layout and native
+config fixes:
+
+- Shared court heroes, Explore cards/sections, fitted names/counts, centered
+  numeral circle, and stable `CourtSheetHost` snap handling.
+- Compact Settings rows (`SettingsRow`, 12pt labels / 11pt supporting text),
+  attached LocalList default/remove controls, unified switch thumb across
+  Settings and Auto Check-In, and readable Settings/Auth footer contrast.
+- Me tab aligned Friends/Inbox search spacing, notification timestamp baseline,
+  11pt tab labels, full court-name fallback in `ProfileHero`/`ActivityRow`, even
+  Here Now roster columns, and polished Onboarding sport buttons.
+- Schedule (`app/(tabs)/schedule.tsx`): scrolls the heatmap cleanly to the
+  current hour window on focus and after layout on web and native.
+- LocalPlus (`app/localplus.tsx`): 44pt vertical touch targets (`hitSlop={15}`)
+  on legal, Restore Purchases, and offer-code links without changing text size.
+- `app.json`: removes invalid `ios.buildProperties` (`expo-doctor` schema
+  check) and declares the full linked `NSPrivacyCollectedDataTypes` set for the
+  next native binary.
+
+Previously on Nov 17: #92 merged to `main` (`9cb2be0`) and its OTA published to
+production for runtime `1.0.4`. TestFlight build 47 (`503483af-c263-4d40-97cc-7dfde6648c9a`,
+run `44009490572`) finished building but failed submission on an expired Apple
+agreement; Jesse accepted the pending agreements on Dec 22. LocalList
+persistence remains separate backend work.
+
 ## November 17 — #92 release request
 
 Jesse requested merge to main and an OTA for #92's existing UI plus the banner
