@@ -900,12 +900,23 @@ export default function ScheduleScreen() {
 
   // Returning to Schedule should always answer "what is happening now?" first.
   // A deliberate tap can still move the detail card to any other slot.
+  const scrollHeatToHour = useCallback(
+    (hour: number) => {
+      const target = SCHEDULE_WINDOW_STARTS[scheduleWindowForHour(hour)] * rowPitch;
+      if (snapTimer.current) clearTimeout(snapTimer.current);
+      requestAnimationFrame(() => {
+        heatScrollRef.current?.scrollTo({ y: target, animated: false });
+      });
+    },
+    [rowPitch],
+  );
   useFocusEffect(
     useCallback(() => {
       if (scheduleMode === "VIEW") {
         setSelectedSlot({ day: 0, slot: currentSlotIndex });
+        scrollHeatToHour(SLOT_HOURS[currentSlotIndex] ?? new Date().getHours());
       }
-    }, [currentSlotIndex, scheduleMode]),
+    }, [currentSlotIndex, scheduleMode, scrollHeatToHour]),
   );
 
   const beginEditingTimes = () => {

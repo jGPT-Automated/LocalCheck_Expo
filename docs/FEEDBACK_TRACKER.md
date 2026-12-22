@@ -1,5 +1,22 @@
 # Feedback & polish tracker
 
+## December 22 — UI consistency pass (`codex/ui-consistency-release`, no backend)
+
+- ✅ Explore heroes/cards, fitted names/counts, centered numeral circle, and
+  stable `CourtSheetHost` snap behavior (from PR #93 `dfc9b39`).
+- ✅ Compact `SettingsRow` (12pt/11pt, not rejected 14/12pt), attached LocalList
+  controls, unified switch thumb across Settings and Auto Check-In, and
+  readable Settings/Auth footer contrast.
+- ✅ Me Friends/Inbox search spacing, notification timestamp baseline, 11pt tab
+  labels, full court-name fallback, even Here Now roster columns, and polished
+  Onboarding sport options.
+- ✅ Schedule opens scrolled to the current hour window on web and native;
+  LocalPlus links have 44pt vertical hit targets (`hitSlop={15}`).
+- ✅ `app.json` removes invalid `ios.buildProperties` and completes
+  `NSPrivacyCollectedDataTypes`.
+- ⬜ Deferred (no backend changes yet): LocalList persistence, per-court auto
+  check-in, and PR #93 commits `5d69fa2`–`2273608`.
+
 ## November 17 — screenshot corrections, delivered one slice at a time
 
 - **This branch:** remove temporary drop-down app banners; keep court-name width
