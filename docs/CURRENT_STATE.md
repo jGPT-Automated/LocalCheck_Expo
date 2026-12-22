@@ -1,20 +1,30 @@
 # Current state
 
-## December 22 (follow-up) — iOS court header vertical alignment fix
+## December 22 (follow-up) — proper flex/font metrics & sheet gesture fix
 
 **Build 48 (`1.0.4 (48)`, run `51160784366`, commit `100c639`)** succeeded and
-is **tested on device** (Jesse's iPhone screenshots). Real iOS screenshots
-revealed a CoreText vs CSS `Oswald_700Bold` metric mismatch hidden from web
-captures: on Build 48, `sport -> name` measured `~8.5pt` vs `name -> city`
-`~19.6pt`, and the live numeral (`0`) sat `~7.7pt` above the free-throw circle
-center (with web's `marginTop: -1.25` and `translateY: -2` making it worse).
+delivered to TestFlight. Apple sent an advisory (`ITMS-90725`): Build 48 used
+the iOS 26.0 SDK; starting **April 2027**, uploads require the iOS 27 SDK
+(Xcode 27+). Not blocking today.
 
+Real iPhone screenshots showed `Oswald_700Bold` shifting vertically inside
+crushed `lineHeight` boxes (`33/37/42/48` vs natural `1.482 × fontSize`).
 **On branch `codex/fix-ios-court-header-alignment` (JS-only, OTA-ready for
-Build 48):** `components/court/CourtParts.tsx` keeps web unchanged and applies
-iOS-only `transform: [{ translateY }]` compensation (`+5` on `titleName` /
-`titleNamePage`, `+5.5` on `liveValue`, `+6.5` on `liveValuePage`). No backend
-or native config change. Verify via the PR's Expo Go iOS QR before merging and
-publishing a production OTA (`1.0.4`).
+Build 48):** replaces the earlier `translateY` / negative-margin / `Platform.OS`
+band-aids with the proper cross-platform layout:
+- `components/court/CourtParts.tsx`: removed crushed `lineHeight`, fixed
+  heights, negative margins, and `translateY` hacks from `CourtTitleRow` and
+  `MetricStrip`; uses natural Oswald line metrics, `includeFontPadding: false`,
+  `textAlignVertical: "center"`, token gutters (`screenGutter: 20` page,
+  `Space.lg: 16` card), and 11pt labels on `Pill` and `CourtTabBar`.
+- `components/sheet/AppBottomSheetModal.tsx`: added `activeOffsetY={[-12, 12]}`,
+  `failOffsetX={[-12, 12]}`, and `enableOverDrag={false}` so horizontal chart
+  scrubs and light taps don't hijack drawer panning.
+- `components/sheet/CourtSheetHost.tsx`: reuses `DRAWER_PEEK_FALLBACK`.
+- `components/sheet/CourtSheetContent.tsx`: raised gate text to 11pt, readable
+  `Colors.muted` contrast, and 44pt legal/local link targets.
+
+Verify via PR #95's Expo Go iOS QR before merging and publishing OTA (`1.0.4`).
 
 ## December 22 — UI consistency pass and App Store config fix
 

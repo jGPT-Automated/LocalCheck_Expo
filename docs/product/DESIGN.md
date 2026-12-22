@@ -2,11 +2,18 @@
 
 ## December 22 — compact consistency rules
 
-- `CourtTitleRow` (`components/court/CourtParts.tsx`) compensates separately
-  for Web CSS vs iOS CoreText `Oswald_700Bold` metrics when `lineHeight` is
-  tighter than `1.482 * fontSize`: iOS uses `translateY: +5` on `titleName` /
-  `titleNamePage` and `+5.5` / `+6.5` on `liveValue` / `liveValuePage`; web
-  keeps `marginTop: -1.25 / marginBottom: 1.25` and `translateY: -2`.
+- `CourtTitleRow` and `MetricStrip` (`components/court/CourtParts.tsx`) must
+  never crush `Oswald`'s `lineHeight` below its natural font box (`1.482em`) or
+  use `translateY` / negative-margin / `Platform.OS` alignment hacks. Use
+  natural line metrics, `includeFontPadding: false`,
+  `textAlignVertical: "center"`, and flex centering so iOS, Android, and Web
+  align identically across phone sizes and Dynamic Type.
+- `CourtTitleRow` uses `Layout.screenGutter` (`20`) on page/hero/drawer
+  surfaces and `Space.lg` (`16`) inside `CourtListItem` cards; `Pill` and
+  `CourtTabBar` labels use `FontSizes.xs` (`11pt`).
+- `AppBottomSheetModal` sets `activeOffsetY={[-12, 12]}`,
+  `failOffsetX={[-12, 12]}`, and `enableOverDrag={false}` so taps and
+  horizontal gestures inside sheets do not hijack panning.
 - `SettingsRow` (`components/ui/SettingsRow.tsx`) owns main Settings rows using
   compact 12pt labels (`TextStyles.label`) and 11pt supporting text
   (`TextStyles.caption`), intrinsic native Switch width, and white enabled thumb

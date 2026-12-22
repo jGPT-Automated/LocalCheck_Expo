@@ -1,12 +1,20 @@
 # Feedback & polish tracker
 
-## December 22 (Build 48 device review) — iOS court header alignment (`codex/fix-ios-court-header-alignment`)
+## December 22 (Build 48 device review) — court hero/card/drawer system fix (`codex/fix-ios-court-header-alignment`)
 
-- ✅ Fixed iOS CoreText `Oswald_700Bold` vertical offset in `CourtTitleRow`
-  (`components/court/CourtParts.tsx`): court name `translateY: +5` (evens
-  `sport -> name` and `name -> city`), live numeral `translateY: +5.5` card /
-  `+6.5` page (centers inside circle). Web geometry unchanged. JS-only (OTA
-  compatible with Build 48 `1.0.4`).
+- ✅ Replaced crushed `Oswald` `lineHeight`, fixed heights, negative margins,
+  and `translateY` / `Platform.OS` hacks in `CourtTitleRow` and `MetricStrip`
+  (`components/court/CourtParts.tsx`) with natural font metrics + pure flex
+  centering across iOS, Android, and Web.
+- ✅ Unified `CourtTitleRow` gutters (`Layout.screenGutter: 20` on
+  Home/Drawer/Court Detail; `Space.lg: 16` inside `CourtListItem` cards) and
+  raised `Pill`, `CourtTabBar`, and `CourtSheetContent` gate text to `11pt`
+  with readable `Colors.muted` contrast and 44pt targets.
+- ✅ Added `activeOffsetY={[-12, 12]}`, `failOffsetX={[-12, 12]}`, and
+  `enableOverDrag={false}` to `AppBottomSheetModal`, and reused
+  `DRAWER_PEEK_FALLBACK` in `CourtSheetHost`.
+- ⬜ Apple advisory `ITMS-90725`: upgrade `eas.json` to Xcode 27 / iOS 27 SDK
+  before **April 2027** (not blocking today).
 - ⬜ Observed on Build 48 `Court Detail → Players`: `6 JESSE` sits directly
   above the pinned `6 You` row when the viewer is already in view (not changed
   in this slice).

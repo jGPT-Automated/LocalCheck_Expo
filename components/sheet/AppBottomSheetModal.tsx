@@ -75,6 +75,9 @@ export const AppBottomSheetModal = forwardRef<
         enableDynamicSizing={dynamic}
         maxDynamicContentSize={maxDynamicContentSize}
         enablePanDownToClose
+        enableOverDrag={false}
+        activeOffsetY={[-12, 12]}
+        failOffsetX={[-12, 12]}
         backdropComponent={renderBackdrop}
         backgroundStyle={styles.background}
         handleIndicatorStyle={styles.handle}

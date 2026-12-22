@@ -329,10 +329,10 @@ function CourtDrawerGate({
           // Apple wants the terms reachable wherever a subscription is sold.
           <View style={styles.gateTermsRow}>
             <Text style={styles.gateTerms}>Renews yearly until you cancel.</Text>
-            <Pressable accessibilityRole="link" hitSlop={10} onPress={() => void Linking.openURL(TERMS_URL)}>
+            <Pressable accessibilityRole="link" hitSlop={15} onPress={() => void Linking.openURL(TERMS_URL)}>
               <Text style={[styles.gateTerms, styles.gateTermsLink]}>Terms</Text>
             </Pressable>
-            <Pressable accessibilityRole="link" hitSlop={10} onPress={() => void Linking.openURL(PRIVACY_URL)}>
+            <Pressable accessibilityRole="link" hitSlop={15} onPress={() => void Linking.openURL(PRIVACY_URL)}>
               <Text style={[styles.gateTerms, styles.gateTermsLink]}>Privacy</Text>
             </Pressable>
           </View>
@@ -374,19 +374,19 @@ const styles = StyleSheet.create({
   gateShade: { backgroundColor: "rgba(18,18,22,0.55)" },
   // Near the top, not the middle: on a short phone the middle is off screen.
   gateOverlay: { alignItems: "center", justifyContent: "flex-start", gap: 12, paddingTop: 20, paddingHorizontal: 34 },
-  gateEyebrow: { fontFamily: Typography.bodyBold, fontSize: 9, letterSpacing: 1.6, textTransform: "uppercase", color: Colors.textSecondary },
+  gateEyebrow: { fontFamily: Typography.bodyBold, fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase", color: Colors.textSecondary },
   gateTitle: {
     textAlign: "center",
     fontFamily: Typography.headingSemiBold,
     fontSize: 28,
-    lineHeight: 30,
+    lineHeight: 34,
     letterSpacing: -0.5,
     textTransform: "uppercase",
     color: Colors.text,
   },
   gateBody: { maxWidth: 280, textAlign: "center", fontFamily: Typography.bodyMedium, fontSize: 12.5, lineHeight: 19, color: Colors.textSecondary },
   gateCta: {
-    height: 46,
+    minHeight: 46,
     marginTop: 4,
     paddingHorizontal: 22,
     alignItems: "center",
@@ -394,11 +394,11 @@ const styles = StyleSheet.create({
     borderRadius: Radius.button,
     backgroundColor: Colors.text,
   },
-  gateCtaText: { fontFamily: Typography.bodyBold, fontSize: 10.5, letterSpacing: 1.4, textTransform: "uppercase", color: Colors.background },
-  gateTermsRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  gateCtaText: { fontFamily: Typography.bodyBold, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase", color: Colors.background },
+  gateTermsRow: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: 8 },
   gateTermsLink: { textDecorationLine: "underline", color: Colors.textSecondary },
-  gateTerms: { fontFamily: Typography.body, fontSize: 10, color: Colors.mutedDark, textAlign: "center" },
-  gateLocalLink: { minHeight: 32, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 },
+  gateTerms: { fontFamily: Typography.body, fontSize: 11, color: Colors.muted, textAlign: "center" },
+  gateLocalLink: { minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 },
   gateLocalText: { fontFamily: Typography.bodySemiBold, fontSize: 11, color: Colors.textSecondary, textAlign: "center" },
   pressed: { opacity: 0.6 },
 });

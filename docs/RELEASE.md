@@ -1,5 +1,12 @@
 # Release and rollback
 
+## December 22 — Build 48 delivered; Apple Xcode 27 advisory (April 2027)
+
+Build 48 (`1.0.4 (48)`, commit `100c639`, run `51160784366`) succeeded and
+delivered to TestFlight. Apple sent advisory `ITMS-90725`: starting **April
+2027**, uploads must use the iOS 27 SDK (Xcode 27+). Not blocking today; update
+the `eas.json` macOS/Xcode build image before April 2027.
+
 ## December 22 — UI consistency + `app.json` native config (TestFlight build)
 
 **Native config change (requires a new TestFlight build, not OTA):** `app.json`

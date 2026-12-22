@@ -7,7 +7,6 @@ import {
   AccessibilityInfo,
   ActivityIndicator,
   Animated,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -22,7 +21,7 @@ import { PressableScale } from "@/components/ui/PressableScale";
 import { CourtArt, CourtArtGeometry } from "@/components/court/CourtArt";
 import { CourtName } from "@/components/court/CourtName";
 import { Colors, Radius } from "@/constants/colors";
-import { Space } from "@/constants/layout";
+import { Layout, Space } from "@/constants/layout";
 import type { CourtSport } from "@/constants/data";
 import { FontSizes, Typography } from "@/constants/typography";
 
@@ -167,7 +166,7 @@ export function CourtTitleRow({
   // "…" ("SAND BRANCH COURTS" reads as "SAND BRANCH").
   const shown = name.length > 14 ? name.replace(/\s+courts?$/i, "") : name;
   return (
-    <View testID="court-title-row" style={styles.titleRow}>
+    <View testID="court-title-row" style={[styles.titleRow, page ? styles.titleRowPage : styles.titleRowCard]}>
       <View testID="court-title-copy" style={styles.titleBlock}>
         <View style={styles.identityMeta}>
           <SportLabel sport={sport} />
@@ -413,18 +412,16 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: Colors.hairline,
   },
-  cell: { flex: 1, height: 58, alignItems: "center", justifyContent: "center", gap: 6 },
+  cell: { flex: 1, minHeight: 58, alignItems: "center", justifyContent: "center", gap: 2, paddingVertical: Space.sm },
   cellDivider: { borderLeftWidth: 1, borderLeftColor: Colors.hairline },
-  cellValue: { height: 27, fontFamily: Typography.headingSemiBold, fontSize: 25, lineHeight: 27, letterSpacing: -0.6, color: Colors.text },
+  cellValue: { fontFamily: Typography.headingSemiBold, fontSize: 25, letterSpacing: -0.6, color: Colors.text, includeFontPadding: false, textAlignVertical: "center" },
   cellValueLive: { color: Colors.liveInk },
-  cellUnit: { fontSize: 16, lineHeight: 16, letterSpacing: 0 },
+  cellUnit: { fontSize: 16, letterSpacing: 0 },
   stripCard: { borderBottomWidth: 0, backgroundColor: "rgba(12,12,15,0.38)" },
-  cellDrawer: { height: 62 },
-  cellCard: { height: 54, gap: 4 },
-  cellValueDrawer: { height: 30, fontSize: 28, lineHeight: 30 },
-  // The drawer's strip: quieter than the court name and live number, and a
-  // fixed value height so a unit ("1h") can't push its cell off the line.
-  cellValueCard: { fontSize: 18, lineHeight: 22, height: 22 },
+  cellDrawer: { minHeight: 62 },
+  cellCard: { minHeight: 54, gap: 0, paddingVertical: Space.sm },
+  cellValueDrawer: { fontSize: 28 },
+  cellValueCard: { fontSize: 18 },
   sectionHead: { height: 16, marginBottom: 8, flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: 12 },
   sectionTitle: { fontFamily: Typography.bodyBold, fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase", color: Colors.text },
   sectionMeta: { flexShrink: 1, fontFamily: Typography.bodySemiBold, fontSize: 11, color: Colors.muted },
@@ -439,71 +436,63 @@ const styles = StyleSheet.create({
   pill: { height: 30, paddingHorizontal: 12, borderRadius: 999, justifyContent: "center", borderWidth: 1, borderColor: "rgba(242,242,246,0.12)" },
   pillActive: { backgroundColor: Colors.tile, borderColor: "rgba(242,242,246,0.2)" },
   pillDisabled: { opacity: 0.4 },
-  pillText: { fontFamily: Typography.bodyBold, fontSize: 9, letterSpacing: 1.1, textTransform: "uppercase", color: Colors.textSecondary },
+  pillText: { fontFamily: Typography.bodyBold, fontSize: FontSizes.xs, letterSpacing: 1, textTransform: "uppercase", color: Colors.textSecondary },
   pillTextActive: { color: Colors.text },
-  titleRow: { flexDirection: "row", alignItems: "center", gap: 16, paddingHorizontal: 20 },
-  titleBlock: { flex: 1, minWidth: 0, gap: 6 },
+  titleRow: { flexDirection: "row", alignItems: "center", gap: Space.lg },
+  titleRowPage: { paddingHorizontal: Layout.screenGutter },
+  titleRowCard: { paddingHorizontal: Space.lg },
+  // Natural font metrics control inter-line rhythm so iOS, Android, and Web
+  // stay balanced across every screen size without translateY or negative margins.
+  titleBlock: { flex: 1, minWidth: 0 },
   identityMeta: { minHeight: Space.lg, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: Space.sm },
-  titleChoice: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 },
+  titleChoice: { flexDirection: "row", alignItems: "center", gap: Space.sm, minHeight: Layout.minTouchTarget },
   selectableTitle: { flex: 1, minWidth: 0 },
   titleName: {
-    // Web CSS splits Oswald's leading evenly; iOS CoreText pins the baseline
-    // 0.289*fontSize above the bottom when lineHeight < emHeight (1.482*fs).
-    // Measured on Build 48 iPhone Pro: sport->name 8.5pt vs name->city 19.6pt.
-    ...(Platform.OS === "ios"
-      ? { transform: [{ translateY: 5 }] }
-      : { marginTop: -1.25, marginBottom: 1.25 }),
     fontFamily: Typography.headingBold,
     fontSize: 30,
-    lineHeight: 33,
     letterSpacing: -0.9,
     textTransform: "uppercase",
     color: Colors.text,
+    includeFontPadding: false,
+    textAlignVertical: "center",
     textShadowColor: Colors.sheet,
     textShadowRadius: 6,
   },
-  titleNamePage: {
-    fontSize: 34,
-    lineHeight: 37,
-    letterSpacing: -1.1,
-    ...(Platform.OS === "ios" ? { transform: [{ translateY: 5 }] } : {}),
+  titleNamePage: { fontSize: 34, letterSpacing: -1.1 },
+  titlePlace: {
+    fontFamily: Typography.bodyMedium,
+    fontSize: FontSizes.xs,
+    color: Colors.textSecondary,
+    paddingTop: 2,
   },
-  titlePlace: { fontFamily: Typography.bodyMedium, fontSize: 11, color: Colors.textSecondary },
   // Reserve the same column before/after check-in, including four-digit counts.
   liveBlock: { width: 88, flexShrink: 0, alignItems: "center", justifyContent: "center" },
   liveBlockPage: { width: 96 },
-  liveValueFrame: { width: 64, height: 64, alignItems: "center", justifyContent: "center" },
+  liveValueFrame: { width: 64, minHeight: 64, alignItems: "center", justifyContent: "center" },
   // Anchor the SVG's circle to the numeral frame, rather than the whole
   // number + caption group. All four court surfaces share this geometry.
   liveArt: { position: "absolute", width: CourtArtGeometry.width, height: CourtArtGeometry.height,
     top: "50%", marginTop: -CourtArtGeometry.circleY,
     left: "50%", marginLeft: -CourtArtGeometry.circleX },
-  // Measured on Build 48 iPhone Pro: with translateY -2 the numeral sat 7.7pt
-  // above the circle center because CoreText keeps Oswald's full descender.
   liveValue: {
     width: "100%",
     textAlign: "center",
     fontFamily: Typography.headingBold,
     fontSize: 40,
-    lineHeight: 42,
     letterSpacing: -1.2,
     color: Colors.text,
     fontVariant: ["tabular-nums"],
-    transform: [{ translateY: Platform.OS === "ios" ? 5.5 : -2 }],
+    includeFontPadding: false,
+    textAlignVertical: "center",
   },
-  liveValuePage: {
-    fontSize: 46,
-    lineHeight: 48,
-    letterSpacing: -1.4,
-    transform: [{ translateY: Platform.OS === "ios" ? 6.5 : -2 }],
-  },
+  liveValuePage: { fontSize: 46, letterSpacing: -1.4 },
   liveValueOn: { color: Colors.liveInk },
   liveLabelRow: { flexDirection: "row", alignItems: "center", gap: 5, marginTop: Space.xs },
   liveLabel: { fontFamily: Typography.bodyBold, fontSize: FontSizes.xs, letterSpacing: 1.2, textTransform: "uppercase", color: Colors.textSecondary },
   cellLabel: { fontFamily: Typography.bodyBold, fontSize: 7.5, letterSpacing: 0.9, textTransform: "uppercase", color: Colors.textSecondary },
   tabs: { flexDirection: "row", paddingHorizontal: 6, borderBottomWidth: 1, borderBottomColor: Colors.hairline },
-  tab: { flex: 1, height: 44, alignItems: "center", justifyContent: "center", borderBottomWidth: 2, borderBottomColor: "transparent" },
+  tab: { flex: 1, height: Layout.minTouchTarget, alignItems: "center", justifyContent: "center", borderBottomWidth: 2, borderBottomColor: "transparent" },
   tabActive: { borderBottomColor: Colors.accent },
-  tabText: { fontFamily: Typography.bodyBold, fontSize: 9.5, letterSpacing: 1, textTransform: "uppercase", color: Colors.muted },
+  tabText: { fontFamily: Typography.bodyBold, fontSize: FontSizes.xs, letterSpacing: 1, textTransform: "uppercase", color: Colors.muted },
   tabTextActive: { color: Colors.text },
 });
