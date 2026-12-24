@@ -86,6 +86,7 @@ export const AppBottomSheetModal = forwardRef<
         onChange={onChange}
         keyboardBehavior="interactive"
         keyboardBlurBehavior="restore"
+        enableBlurKeyboardOnGesture
         android_keyboardInputMode="adjustResize"
       >
         {children}

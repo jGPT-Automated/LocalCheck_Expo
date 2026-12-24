@@ -10,9 +10,16 @@
   Home/Drawer/Court Detail; `Space.lg: 16` inside `CourtListItem` cards) and
   raised `Pill`, `CourtTabBar`, and `CourtSheetContent` gate text to `11pt`
   with readable `Colors.muted` contrast and 44pt targets.
-- ✅ Added `activeOffsetY={[-12, 12]}`, `failOffsetX={[-12, 12]}`, and
-  `enableOverDrag={false}` to `AppBottomSheetModal`, and reused
-  `DRAWER_PEEK_FALLBACK` in `CourtSheetHost`.
+- ✅ Added `activeOffsetY={[-12, 12]}`, `failOffsetX={[-12, 12]}`,
+  `enableOverDrag={false}`, and `enableBlurKeyboardOnGesture` to
+  `AppBottomSheetModal`; reused `DRAWER_PEEK_FALLBACK` and guarded `onLayout`
+  height state in `CourtSheetHost` / `CourtSheetContent`.
+- ✅ Memoized `CourtBusyChart` `Gesture.Pan`/`Gesture.Tap` recognizers with
+  effect-synced refs; switched `RunFlowSheet` and `GameResultModal` from
+  `Dimensions.get()` to `useWindowDimensions()`.
+- ⬜ Next focused PRs (kept separate on purpose): `LogGameForm`
+  `BottomSheetTextInput`, `.value` → `.get()/.set()` React Compiler cleanup,
+  `borderCurve: "continuous"`, and `FullWindowOverlay` iOS layering test.
 - ⬜ Apple advisory `ITMS-90725`: upgrade `eas.json` to Xcode 27 / iOS 27 SDK
   before **April 2027** (not blocking today).
 - ⬜ Observed on Build 48 `Court Detail → Players`: `6 JESSE` sits directly

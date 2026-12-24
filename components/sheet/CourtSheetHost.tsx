@@ -111,9 +111,10 @@ export function CourtSheetProvider({
             distanceKm={args.distanceKm}
             onNavigate={closeCourtSheet}
             onExpand={expandCourtSheet}
-            onPeekHeight={(height) =>
-              setPeekHeight(Math.ceil(height + DRAWER_HANDLE_HEIGHT))
-            }
+            onPeekHeight={(height) => {
+              const next = Math.ceil(height + DRAWER_HANDLE_HEIGHT);
+              setPeekHeight((prev) => (prev === next ? prev : next));
+            }}
           />
       </AppBottomSheetModal>}
     </CourtSheetContext.Provider>

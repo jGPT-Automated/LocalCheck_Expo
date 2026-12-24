@@ -78,6 +78,7 @@ export function CourtSheetContent({
   const { showToast } = useToast();
   const { height: windowHeight } = useWindowDimensions();
   const detailScroll = React.useRef<BottomSheetScrollViewMethods>(null);
+  const lastPeekHeightRef = React.useRef(0);
   const [peekHeight, setPeekHeight] = useState(0);
   const [isChecking, setIsChecking] = useState(false);
 
@@ -179,7 +180,9 @@ export function CourtSheetContent({
       {/* ── Drawer: its measured height owns the first sheet detent ── */}
       <View
         onLayout={(event) => {
-          const height = event.nativeEvent.layout.height;
+          const height = Math.ceil(event.nativeEvent.layout.height);
+          if (lastPeekHeightRef.current === height) return;
+          lastPeekHeightRef.current = height;
           setPeekHeight(height);
           onPeekHeight(height);
         }}

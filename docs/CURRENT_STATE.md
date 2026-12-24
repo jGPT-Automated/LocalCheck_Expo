@@ -18,11 +18,18 @@ band-aids with the proper cross-platform layout:
   `textAlignVertical: "center"`, token gutters (`screenGutter: 20` page,
   `Space.lg: 16` card), and 11pt labels on `Pill` and `CourtTabBar`.
 - `components/sheet/AppBottomSheetModal.tsx`: added `activeOffsetY={[-12, 12]}`,
-  `failOffsetX={[-12, 12]}`, and `enableOverDrag={false}` so horizontal chart
-  scrubs and light taps don't hijack drawer panning.
-- `components/sheet/CourtSheetHost.tsx`: reuses `DRAWER_PEEK_FALLBACK`.
-- `components/sheet/CourtSheetContent.tsx`: raised gate text to 11pt, readable
-  `Colors.muted` contrast, and 44pt legal/local link targets.
+  `failOffsetX={[-12, 12]}`, `enableOverDrag={false}`, and
+  `enableBlurKeyboardOnGesture` so horizontal chart scrubs and light taps don't
+  hijack drawer panning and dragging dismisses the keyboard.
+- `components/sheet/CourtSheetHost.tsx`: reuses `DRAWER_PEEK_FALLBACK` and
+  guards `setPeekHeight` against unchanged heights.
+- `components/sheet/CourtSheetContent.tsx`: guards `onLayout` height reporting
+  with `lastPeekHeightRef`; raised gate text to 11pt, readable `Colors.muted`
+  contrast, and 44pt legal/local link targets.
+- `components/court/CourtBusyChart.tsx`: memoized `pan`, `tap`, and `daySwipe`
+  gestures with effect-synced callback refs so renders don't detach active drags.
+- `components/sheet/RunFlowSheet.tsx` and `components/ui/GameResultModal.tsx`:
+  switched `Dimensions.get("window").height` to reactive `useWindowDimensions()`.
 
 Verify via PR #95's Expo Go iOS QR before merging and publishing OTA (`1.0.4`).
 
