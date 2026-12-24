@@ -4,7 +4,7 @@ import {
   BottomSheetView,
 } from "@gorhom/bottom-sheet";
 import React, { useEffect, useMemo, useRef } from "react";
-import { Dimensions, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 
 import { Feather } from "@expo/vector-icons";
 
@@ -51,6 +51,7 @@ export function RunFlowSheet({
   children: React.ReactNode;
 }) {
   const modalRef = useRef<BottomSheetModal>(null);
+  const { height: windowHeight } = useWindowDimensions();
   const floorPadding = useSheetBottomPadding();
   const presentedRef = useRef(false);
   const snapPoints = useMemo<Array<string | number>>(
@@ -99,7 +100,7 @@ export function RunFlowSheet({
       ref={modalRef}
       snapPoints={snapPoints}
       dynamic={Boolean(dynamic)}
-      maxDynamicContentSize={Dimensions.get("window").height * 0.82}
+      maxDynamicContentSize={windowHeight * 0.82}
       backdropOpacity={backdropOpacity}
       onDismiss={() => {
         presentedRef.current = false;

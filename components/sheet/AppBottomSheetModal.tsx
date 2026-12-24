@@ -75,6 +75,9 @@ export const AppBottomSheetModal = forwardRef<
         enableDynamicSizing={dynamic}
         maxDynamicContentSize={maxDynamicContentSize}
         enablePanDownToClose
+        enableOverDrag={false}
+        activeOffsetY={[-12, 12]}
+        failOffsetX={[-12, 12]}
         backdropComponent={renderBackdrop}
         backgroundStyle={styles.background}
         handleIndicatorStyle={styles.handle}
@@ -83,6 +86,7 @@ export const AppBottomSheetModal = forwardRef<
         onChange={onChange}
         keyboardBehavior="interactive"
         keyboardBlurBehavior="restore"
+        enableBlurKeyboardOnGesture
         android_keyboardInputMode="adjustResize"
       >
         {children}
