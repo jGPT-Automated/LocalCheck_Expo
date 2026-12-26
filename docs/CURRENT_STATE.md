@@ -34,7 +34,12 @@ band-aids with the proper cross-platform layout:
 Visual checkpoint committed at
 `docs/product/design-qa/2026-12-26-court-layout-metrics/README.md` (7 affected
 states × 3 sizes, `100c639` vs `fb6306d`: 0 hard failures, 0 low-contrast text,
-sub-11pt text `127 → 103`, `court-live` / `court-feed-tomorrow` `4 → 0`).
+sub-11pt text `127 → 103`, `court-live` / `court-feed-tomorrow` `4 → 0`), with
+`annotated/` overlays mapped to exact `file:line` hunks. PR/QA rules updated
+across `AGENTS.md`, `.claude/skills/ui-done/SKILL.md`,
+`.github/pull_request_template.md`, `README.md`, `docs/DEVELOPMENT.md`,
+`docs/GITHUB.md`, and `docs/product/design-qa/README.md` (also fixed stale
+24-char → 10-char `USERNAME_MAX` note in `AGENTS.md`).
 Verify via PR #95's Expo Go iOS QR before merging and publishing OTA (`1.0.4`).
 
 ## December 22 — UI consistency pass and App Store config fix

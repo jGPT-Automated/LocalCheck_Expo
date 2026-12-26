@@ -28,7 +28,25 @@ These are **actual exported Expo web renders**, not live player records, generat
 
 ![Four matching hero surfaces at 393pt](continuity-393-four-surfaces.png)
 
-## Before (`100c639`) vs After (`fb6306d`) — `393 × 852` pairs
+## Annotated before / after (`393 × 852`, mapped to `file:line`)
+
+Raw `before/`, `after/`, and `pairs/` images stay unaltered. Each annotated copy
+highlights what moved with color-coded numbered callouts mapped directly to
+`fb6306d`: **orange** = visible layout/type change, **cyan** = behavioral /
+gesture / lifecycle change (still frame unchanged), **amber** = pre-existing
+observation intentionally not changed.
+
+| Surface | Annotated comparison |
+| --- | --- |
+| Explore | ![Explore annotated](annotated/explore-393-annotated.png) |
+| Home | ![Home annotated](annotated/home-feed-393-annotated.png) |
+| Court detail | ![Court detail annotated](annotated/court-live-393-annotated.png) |
+| Drawer peek | ![Drawer peek annotated](annotated/explore-drawer-393-annotated.png) |
+| Expanded drawer | ![Expanded drawer annotated](annotated/explore-drawer-expanded-393-annotated.png) |
+| Court feed (Tomorrow) | ![Court feed Tomorrow annotated](annotated/court-feed-tomorrow-393-annotated.png) |
+| Schedule court picker | ![Schedule court picker annotated](annotated/schedule-court-picker-393-annotated.png) |
+
+## Clean before (`100c639`) vs After (`fb6306d`) — `393 × 852` pairs
 
 | Surface | Side-by-side pair |
 | --- | --- |

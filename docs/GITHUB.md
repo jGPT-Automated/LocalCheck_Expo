@@ -40,6 +40,13 @@ which GitHub treats as passing.
 - Neither proves anything about production: the live database, deployed Edge
   Functions, or behavior on an iPhone. Those are checked by hand and recorded
   in `docs/CURRENT_STATE.md` with how they were checked.
+- Neither verifies visual quality, annotation accuracy, or immutable image URLs.
+  For any UI PR, reviewers confirm the committed checkpoint under
+  `docs/product/design-qa/<yyyy-mm-dd>-<topic>/` (`before/`, `after/` at
+  `375/393/430`, `pairs/`, `annotated/` mapped to `file:line`,
+  `measurements.json`, `README.md`) matches the checklist in
+  `.github/pull_request_template.md`, `AGENTS.md`, and
+  `.claude/skills/ui-done/SKILL.md`.
 
 ## Merge practice
 
@@ -48,7 +55,11 @@ which GitHub treats as passing.
 - Squash merge, so each pull request is one traceable commit on `main`.
 - Large stale pull requests are not rebased and merged wholesale; extract one
   reviewed change onto current `main` instead.
+- PR image embeds use `raw.githubusercontent.com` URLs pinned to an immutable
+  commit SHA so historical visual checkpoints never drift or break after merge.
 
 History: an August note in this file described PR #28 as the only merge
 candidate and asked for `quality` to be made required after it merged. #28
-merged; the ruleset was never created.
+merged; the ruleset was never created. On 2026-12-26, `.github/pull_request_template.md`,
+`AGENTS.md`, and `.claude/skills/ui-done/SKILL.md` were tightened to require
+committed, annotated before/after checkpoints mapped to exact `file:line` hunks.

@@ -150,7 +150,8 @@ force-push shared branches, or include unrelated user changes.
   the pattern to LocalCheck's actual users, data, and accessibility needs.
 - Follow the hard layout rules in `docs/product/DESIGN.md` ("Layout rules"):
   the tab bar is a floor nothing renders under, and every name/number row is
-  built for a 24-character username and four-digit values.
+  built for a 10-character username (`USERNAME_MAX = 10` in
+  `lib/onboardingModel.ts`) and four-digit values.
 - Reuse the canonical UI components listed in `docs/product/DESIGN.md`. Before
   adding a page-local avatar, selector, metric, activity row, court card, or
   floating action, search for its shared component and improve that source.
@@ -162,10 +163,15 @@ force-push shared branches, or include unrelated user changes.
 
 - **Definition of done for anything a player can see:** load
   `.claude/skills/ui-done/SKILL.md` before starting and before saying it is
-  done. `pnpm qa:visual` (every screen, three phone sizes)
-  must show 0 failures and nothing above baseline, every touched screen is
-  opened at full size and compared with its before screenshot, and the PR
-  logs each change with before/after screenshots. Jesse should never be the
+  done. Scoped `scripts/visual-qa/run.mjs` (every touched screen, three phone
+  sizes: `375×667`, `393×852`, `430×932`) must show 0 hard failures and nothing
+  above baseline, every touched screen is opened at full size and compared with
+  its before screenshot, and the PR commits the full checkpoint under
+  `docs/product/design-qa/<yyyy-mm-dd>-<topic>/` (`before/`, `after/`, `pairs/`,
+  **`annotated/`** with numbered callouts mapped to exact `file:line` hunks,
+  `measurements.json`, and `README.md`), indexes it in
+  `docs/product/design-qa/README.md`, and embeds immutable commit-SHA
+  `raw.githubusercontent.com` links in the PR body. Jesse should never be the
   one to find cut-off text, overlap, off-centre art or a small-phone break.
 
 - **Sign-off first (Oct 10).** A visible change (layout, colour, motion,
@@ -249,14 +255,32 @@ preview and phone screenshot at the affected state.
 
 ## Pull request and handoff
 
-Every change ends in a pull request or a clear handoff containing:
+Every change ends in a pull request (matching `.github/pull_request_template.md`)
+or a clear handoff containing:
 
-- outcome and user-visible behavior;
-- files and contracts changed;
-- automated commands and results;
-- browser/device/accounts tested;
+- outcome and root cause (plain language, user-visible behavior);
+- files and contracts changed, grouped by slice, plus deferred follow-ups and
+  any pre-existing issues observed but intentionally left unchanged;
+- automated commands and exact results (`pnpm check`, `git diff --check`,
+  scoped audit counts before → after);
+- **for any visual/UI change:** committed checkpoint folder under
+  `docs/product/design-qa/<yyyy-mm-dd>-<topic>/` (`before/` and `after/` raw
+  PNGs at `375×667`, `393×852`, `430×932`; `pairs/`; `annotated/` with numbered
+  callouts mapped to exact `file:line` hunks, distinguishing visible /
+  behavioral / pre-existing items; `measurements.json`; `README.md` with
+  reproduction commands and coverage limits), indexed in
+  `docs/product/design-qa/README.md`, with a 4-surface continuity strip when
+  shared court components change. Embed `raw.githubusercontent.com` URLs pinned
+  to an immutable commit SHA — never `/tmp` or ephemeral artifact links;
+- browser/device/accounts tested — and explicitly what was **not** verified on
+  a real iPhone;
 - Supabase migrations or EAS release action required;
 - remaining risks, blockers, and exact next action.
+
+When a PR misses a documented expectation, fix both the PR **and** the owning
+rule file (`AGENTS.md`, `.claude/skills/ui-done/SKILL.md`, or
+`.github/pull_request_template.md`) in the same PR so future agents don't
+repeat the miss.
 
 Do not merge with failing required checks or unresolved review conversations.
 Do not deploy a migration, OTA, TestFlight build, or production change unless

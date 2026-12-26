@@ -19,8 +19,14 @@
   `Dimensions.get()` to `useWindowDimensions()`.
 - ✅ Visual checkpoint committed at
   `docs/product/design-qa/2026-12-26-court-layout-metrics/README.md` (42
-  three-size captures + 7 `393×852` before/after pairs + 4-surface continuity
-  strip, `100c639` vs `fb6306d`: 0 hard failures, sub-11pt text `127 → 103`).
+  three-size captures + 7 `393×852` before/after pairs + 7 `annotated/`
+  `file:line` comparisons + 4-surface continuity strip, `100c639` vs `fb6306d`:
+  0 hard failures, sub-11pt text `127 → 103`).
+- ✅ Updated PR/QA expectations in `AGENTS.md` (also fixed stale 24-char →
+  10-char `USERNAME_MAX`), `.claude/skills/ui-done/SKILL.md`,
+  `.github/pull_request_template.md`, `README.md`, `docs/DEVELOPMENT.md`,
+  `docs/GITHUB.md`, and `docs/product/design-qa/README.md` so future agents
+  ship annotated, SHA-pinned visual checkpoints by default.
 - ⬜ Next focused PRs (kept separate on purpose): `LogGameForm`
   `BottomSheetTextInput`, `.value` → `.get()/.set()` React Compiler cleanup,
   `borderCurve: "continuous"`, and `FullWindowOverlay` iOS layering test.

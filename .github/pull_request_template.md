@@ -26,8 +26,11 @@
 
 <!-- Accounts, browser, device, iOS/build, meaningful states, screenshots. -->
 
-- [ ] Browser preview
-- [ ] iPhone development build or TestFlight
+- [ ] Browser preview (or isolated `pnpm export:web` + `scripts/visual-qa/run.mjs` when auth/preview is unavailable)
+- [ ] For visual/UI changes: committed checkpoint under `docs/product/design-qa/<yyyy-mm-dd>-<topic>/` (`before/` + `after/` raw PNGs at `375×667`, `393×852`, `430×932`; `pairs/`; `annotated/` mapped to `file:line` hunks distinguishing visible / behavioral / pre-existing items; `measurements.json`; `README.md`)
+- [ ] Embedded `raw.githubusercontent.com` images in this PR body are pinned to an immutable commit SHA (never `/tmp` or ephemeral artifact links)
+- [ ] Four-surface continuity strip (`Explore`, `Home`, `Court detail`, `Expanded drawer`) included if shared court components changed
+- [ ] iPhone development build / TestFlight / Expo Go PR preview checked (or explicitly listed as pending under Handoff)
 - [ ] Two to four simultaneous signed-in users where interaction changed
 - [ ] Allowed and denied user where authorization changed
 
@@ -39,10 +42,12 @@
 
 ## Handoff
 
-- Remaining risk or blocker:
+- Remaining risk or blocker (and what was **not** verified on a real phone):
+- Pre-existing issues observed but intentionally not changed in this PR:
 - Exact next action:
 - Documentation updated in this PR (AGENTS.md "Docs on every push"; CI checks the file-based ones on every push, not whether they're true):
   - [ ] `docs/CURRENT_STATE.md` — what changed and what is true now (always)
+  - [ ] `docs/product/design-qa/README.md` — if a visual checkpoint folder was added
   - [ ] `docs/SUPABASE.md` — if anything under `supabase/` changed
   - [ ] `docs/RELEASE.md` — if builds, previews, OTA or native config changed
   - [ ] `docs/GITHUB.md` — if CI or this template changed
