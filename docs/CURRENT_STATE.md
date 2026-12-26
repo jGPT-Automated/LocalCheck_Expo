@@ -31,6 +31,10 @@ band-aids with the proper cross-platform layout:
 - `components/sheet/RunFlowSheet.tsx` and `components/ui/GameResultModal.tsx`:
   switched `Dimensions.get("window").height` to reactive `useWindowDimensions()`.
 
+Visual checkpoint committed at
+`docs/product/design-qa/2026-12-26-court-layout-metrics/README.md` (7 affected
+states × 3 sizes, `100c639` vs `fb6306d`: 0 hard failures, 0 low-contrast text,
+sub-11pt text `127 → 103`, `court-live` / `court-feed-tomorrow` `4 → 0`).
 Verify via PR #95's Expo Go iOS QR before merging and publishing OTA (`1.0.4`).
 
 ## December 22 — UI consistency pass and App Store config fix

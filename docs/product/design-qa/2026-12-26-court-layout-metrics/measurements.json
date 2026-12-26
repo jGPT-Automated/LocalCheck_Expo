@@ -1,0 +1,381 @@
+{
+  "before_sha": "100c639",
+  "after_sha": "fb6306d",
+  "clock_utc": "2026-10-17T23:30:00Z",
+  "timezone": "America/Chicago",
+  "court_id": "abe05196-a2d2-469e-b919-0435a056d9a3",
+  "court_name": "Kasmiersky Park",
+  "screens": [
+    "explore",
+    "home-feed",
+    "court-live",
+    "explore-drawer",
+    "explore-drawer-expanded",
+    "court-feed-tomorrow",
+    "schedule-court-picker"
+  ],
+  "sizes": [
+    "375x667",
+    "393x852",
+    "430x932"
+  ],
+  "audit_counts": {
+    "375x667/court-feed-tomorrow": {
+      "before": {
+        "failures": 0,
+        "smallText": 4,
+        "lowContrast": 0,
+        "smallTarget": 1
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 0,
+        "lowContrast": 0,
+        "smallTarget": 1
+      }
+    },
+    "375x667/court-live": {
+      "before": {
+        "failures": 0,
+        "smallText": 4,
+        "lowContrast": 0,
+        "smallTarget": 1
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 0,
+        "lowContrast": 0,
+        "smallTarget": 1
+      }
+    },
+    "375x667/explore": {
+      "before": {
+        "failures": 0,
+        "smallText": 5,
+        "lowContrast": 0,
+        "smallTarget": 0
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 5,
+        "lowContrast": 0,
+        "smallTarget": 0
+      }
+    },
+    "375x667/explore-drawer": {
+      "before": {
+        "failures": 0,
+        "smallText": 3,
+        "lowContrast": 0,
+        "smallTarget": 0
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 3,
+        "lowContrast": 0,
+        "smallTarget": 0
+      }
+    },
+    "375x667/explore-drawer-expanded": {
+      "before": {
+        "failures": 0,
+        "smallText": 11,
+        "lowContrast": 0,
+        "smallTarget": 2
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 11,
+        "lowContrast": 0,
+        "smallTarget": 2
+      }
+    },
+    "375x667/home-feed": {
+      "before": {
+        "failures": 0,
+        "smallText": 11,
+        "lowContrast": 0,
+        "smallTarget": 0
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 11,
+        "lowContrast": 0,
+        "smallTarget": 0
+      }
+    },
+    "375x667/schedule-court-picker": {
+      "before": {
+        "failures": 0,
+        "smallText": 1,
+        "lowContrast": 0,
+        "smallTarget": 0
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 1,
+        "lowContrast": 0,
+        "smallTarget": 0
+      }
+    },
+    "393x852/court-feed-tomorrow": {
+      "before": {
+        "failures": 0,
+        "smallText": 4,
+        "lowContrast": 0,
+        "smallTarget": 1
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 0,
+        "lowContrast": 0,
+        "smallTarget": 1
+      }
+    },
+    "393x852/court-live": {
+      "before": {
+        "failures": 0,
+        "smallText": 4,
+        "lowContrast": 0,
+        "smallTarget": 1
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 0,
+        "lowContrast": 0,
+        "smallTarget": 1
+      }
+    },
+    "393x852/explore": {
+      "before": {
+        "failures": 0,
+        "smallText": 5,
+        "lowContrast": 0,
+        "smallTarget": 0
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 5,
+        "lowContrast": 0,
+        "smallTarget": 0
+      }
+    },
+    "393x852/explore-drawer": {
+      "before": {
+        "failures": 0,
+        "smallText": 3,
+        "lowContrast": 0,
+        "smallTarget": 0
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 3,
+        "lowContrast": 0,
+        "smallTarget": 0
+      }
+    },
+    "393x852/explore-drawer-expanded": {
+      "before": {
+        "failures": 0,
+        "smallText": 11,
+        "lowContrast": 0,
+        "smallTarget": 2
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 11,
+        "lowContrast": 0,
+        "smallTarget": 2
+      }
+    },
+    "393x852/home-feed": {
+      "before": {
+        "failures": 0,
+        "smallText": 16,
+        "lowContrast": 0,
+        "smallTarget": 1
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 16,
+        "lowContrast": 0,
+        "smallTarget": 1
+      }
+    },
+    "393x852/schedule-court-picker": {
+      "before": {
+        "failures": 0,
+        "smallText": 1,
+        "lowContrast": 0,
+        "smallTarget": 0
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 1,
+        "lowContrast": 0,
+        "smallTarget": 0
+      }
+    },
+    "430x932/court-feed-tomorrow": {
+      "before": {
+        "failures": 0,
+        "smallText": 4,
+        "lowContrast": 0,
+        "smallTarget": 1
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 0,
+        "lowContrast": 0,
+        "smallTarget": 1
+      }
+    },
+    "430x932/court-live": {
+      "before": {
+        "failures": 0,
+        "smallText": 4,
+        "lowContrast": 0,
+        "smallTarget": 1
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 0,
+        "lowContrast": 0,
+        "smallTarget": 1
+      }
+    },
+    "430x932/explore": {
+      "before": {
+        "failures": 0,
+        "smallText": 5,
+        "lowContrast": 0,
+        "smallTarget": 0
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 5,
+        "lowContrast": 0,
+        "smallTarget": 0
+      }
+    },
+    "430x932/explore-drawer": {
+      "before": {
+        "failures": 0,
+        "smallText": 3,
+        "lowContrast": 0,
+        "smallTarget": 0
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 3,
+        "lowContrast": 0,
+        "smallTarget": 0
+      }
+    },
+    "430x932/explore-drawer-expanded": {
+      "before": {
+        "failures": 0,
+        "smallText": 11,
+        "lowContrast": 0,
+        "smallTarget": 2
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 11,
+        "lowContrast": 0,
+        "smallTarget": 2
+      }
+    },
+    "430x932/home-feed": {
+      "before": {
+        "failures": 0,
+        "smallText": 16,
+        "lowContrast": 0,
+        "smallTarget": 1
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 16,
+        "lowContrast": 0,
+        "smallTarget": 1
+      }
+    },
+    "430x932/schedule-court-picker": {
+      "before": {
+        "failures": 0,
+        "smallText": 1,
+        "lowContrast": 0,
+        "smallTarget": 0
+      },
+      "after": {
+        "failures": 0,
+        "smallText": 1,
+        "lowContrast": 0,
+        "smallTarget": 0
+      }
+    }
+  },
+  "ink_measurements_393pt": {
+    "explore": {
+      "before_gaps_pt": [
+        13.5,
+        13.5
+      ],
+      "after_gaps_pt": [
+        15.5,
+        13.5
+      ],
+      "before_num_circle_delta_pt": -0.5,
+      "after_num_circle_delta_pt": 1.5
+    },
+    "home-feed": {
+      "before_gaps_pt": [
+        18.5,
+        19.5
+      ],
+      "after_gaps_pt": [
+        14.5,
+        13.5
+      ],
+      "before_num_circle_delta_pt": 0.5,
+      "after_num_circle_delta_pt": 2.5
+    },
+    "court-live": {
+      "before_gaps_pt": [
+        13.5,
+        14.5
+      ],
+      "after_gaps_pt": [
+        15.5,
+        14.5
+      ],
+      "before_num_circle_delta_pt": null,
+      "after_num_circle_delta_pt": null
+    },
+    "explore-drawer": {
+      "before_gaps_pt": [
+        13.5,
+        14.5
+      ],
+      "after_gaps_pt": [
+        15.5,
+        14.5
+      ],
+      "before_num_circle_delta_pt": 0.5,
+      "after_num_circle_delta_pt": 2.5
+    },
+    "explore-drawer-expanded": {
+      "before_gaps_pt": [
+        13.5,
+        14.5
+      ],
+      "after_gaps_pt": [
+        15.5,
+        14.5
+      ],
+      "before_num_circle_delta_pt": 0.5,
+      "after_num_circle_delta_pt": 2.5
+    }
+  },
+  "note": "Web CSS renders Oswald with symmetric half-leading, so removing the -2pt translateY shifts '4' down +2pt to +1.5/+2.5pt inside the 63.5pt circle on web (reflecting Oswald's natural asymmetric box). On Build 48 iOS CoreText, crushed lineHeight + translateY:-2 sat '4' 7.7pt above circle center. Real iPhone CoreText check via Expo Go QR is still pending."
+}

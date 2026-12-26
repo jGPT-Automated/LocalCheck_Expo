@@ -17,6 +17,10 @@
 - ✅ Memoized `CourtBusyChart` `Gesture.Pan`/`Gesture.Tap` recognizers with
   effect-synced refs; switched `RunFlowSheet` and `GameResultModal` from
   `Dimensions.get()` to `useWindowDimensions()`.
+- ✅ Visual checkpoint committed at
+  `docs/product/design-qa/2026-12-26-court-layout-metrics/README.md` (42
+  three-size captures + 7 `393×852` before/after pairs + 4-surface continuity
+  strip, `100c639` vs `fb6306d`: 0 hard failures, sub-11pt text `127 → 103`).
 - ⬜ Next focused PRs (kept separate on purpose): `LogGameForm`
   `BottomSheetTextInput`, `.value` → `.get()/.set()` React Compiler cleanup,
   `borderCurve: "continuous"`, and `FullWindowOverlay` iOS layering test.
@@ -25,6 +29,9 @@
 - ⬜ Observed on Build 48 `Court Detail → Players`: `6 JESSE` sits directly
   above the pinned `6 You` row when the viewer is already in view (not changed
   in this slice).
+- ⬜ Pre-existing on `main` (`100c639`) and PR #95 `court-live`: a sliver of the
+  `7 PM` row peeks under the sticky `TODAY` chart header after auto-scrolling
+  to `NOW` (not changed in this slice).
 
 ## December 22 — UI consistency pass (`100c639`, PR #94, Build 48)
 
