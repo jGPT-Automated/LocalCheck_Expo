@@ -1,6 +1,45 @@
 # Feedback & polish tracker
 
-## December 22 — UI consistency pass (`codex/ui-consistency-release`, no backend)
+## December 22 (Build 48 device review) — court hero/card/drawer system fix (`codex/fix-ios-court-header-alignment`)
+
+- ✅ Replaced crushed `Oswald` `lineHeight`, fixed heights, negative margins,
+  and `translateY` / `Platform.OS` hacks in `CourtTitleRow` and `MetricStrip`
+  (`components/court/CourtParts.tsx`) with natural font metrics + pure flex
+  centering across iOS, Android, and Web.
+- ✅ Unified `CourtTitleRow` gutters (`Layout.screenGutter: 20` on
+  Home/Drawer/Court Detail; `Space.lg: 16` inside `CourtListItem` cards) and
+  raised `Pill`, `CourtTabBar`, and `CourtSheetContent` gate text to `11pt`
+  with readable `Colors.muted` contrast and 44pt targets.
+- ✅ Added `activeOffsetY={[-12, 12]}`, `failOffsetX={[-12, 12]}`,
+  `enableOverDrag={false}`, and `enableBlurKeyboardOnGesture` to
+  `AppBottomSheetModal`; reused `DRAWER_PEEK_FALLBACK` and guarded `onLayout`
+  height state in `CourtSheetHost` / `CourtSheetContent`.
+- ✅ Memoized `CourtBusyChart` `Gesture.Pan`/`Gesture.Tap` recognizers with
+  effect-synced refs; switched `RunFlowSheet` and `GameResultModal` from
+  `Dimensions.get()` to `useWindowDimensions()`.
+- ✅ Visual checkpoint committed at
+  `docs/product/design-qa/2026-12-26-court-layout-metrics/README.md` (42
+  three-size captures + 7 `393×852` before/after pairs + 7 `annotated/`
+  `file:line` comparisons + 4-surface continuity strip, `100c639` vs `fb6306d`:
+  0 hard failures, sub-11pt text `127 → 103`).
+- ✅ Updated PR/QA expectations in `AGENTS.md` (also fixed stale 24-char →
+  10-char `USERNAME_MAX`), `.claude/skills/ui-done/SKILL.md`,
+  `.github/pull_request_template.md`, `README.md`, `docs/DEVELOPMENT.md`,
+  `docs/GITHUB.md`, and `docs/product/design-qa/README.md` so future agents
+  ship annotated, SHA-pinned visual checkpoints by default.
+- ⬜ Next focused PRs (kept separate on purpose): `LogGameForm`
+  `BottomSheetTextInput`, `.value` → `.get()/.set()` React Compiler cleanup,
+  `borderCurve: "continuous"`, and `FullWindowOverlay` iOS layering test.
+- ⬜ Apple advisory `ITMS-90725`: upgrade `eas.json` to Xcode 27 / iOS 27 SDK
+  before **April 2027** (not blocking today).
+- ⬜ Observed on Build 48 `Court Detail → Players`: `6 JESSE` sits directly
+  above the pinned `6 You` row when the viewer is already in view (not changed
+  in this slice).
+- ⬜ Pre-existing on `main` (`100c639`) and PR #95 `court-live`: a sliver of the
+  `7 PM` row peeks under the sticky `TODAY` chart header after auto-scrolling
+  to `NOW` (not changed in this slice).
+
+## December 22 — UI consistency pass (`100c639`, PR #94, Build 48)
 
 - ✅ Explore heroes/cards, fitted names/counts, centered numeral circle, and
   stable `CourtSheetHost` snap behavior (from PR #93 `dfc9b39`).

@@ -106,11 +106,23 @@ appears. Do all three for every visible change.
    write it into the repo) and shoot the QA list on live once and on the
    preview: `scripts/visual-qa/preview-shots.cjs`, with `ONLY=` set to the
    QA list. Same court or player, same state, same size on both.
-4. Pair each live/preview shot side by side, labelled BEFORE and AFTER.
-5. Send the pairs to Jesse as soon as they exist, commit them to
-   `docs/product/design-qa/<yyyy-mm-dd>-<topic>/`, and post them in a PR
-   comment. Never delete a screenshot.
-6. After a fix, re-shoot only the screens and sizes the fix touched. Never
+4. Pair each live/preview shot side by side (`pairs/`), labelled `BEFORE` and
+   `AFTER`. **Keep `before/` and `after/` raw PNGs unaltered.**
+5. Create **annotated** comparison copies in `annotated/` with numbered boxes
+   mapped directly to the exact `file:line` diff hunks, color-coded as:
+   - orange: visible layout / typography change;
+   - cyan: behavioral / gesture / lifecycle change (looks identical in a still);
+   - amber: pre-existing observation intentionally not changed in this PR.
+   Inspect every generated image at full size to verify no box covers text and
+   no legend/header clips.
+6. Commit the checkpoint under `docs/product/design-qa/<yyyy-mm-dd>-<topic>/`
+   (`before/`, `after/` at `375×667`, `393×852`, `430×932`; `pairs/`;
+   `annotated/`; `measurements.json`; `README.md` with reproduction commands and
+   explicit coverage boundaries). Add it to `docs/product/design-qa/README.md`.
+   Embed `raw.githubusercontent.com` image URLs **pinned to the immutable
+   commit SHA** in both the PR body and a checkpoint PR comment — never `/tmp`
+   or ephemeral artifact links. Never delete a screenshot.
+7. After a fix, re-shoot only the screens and sizes the fix touched. Never
    re-shoot what already passed, never shoot every screen, and never run the
    local suite unscoped.
 
@@ -152,25 +164,36 @@ only) appears nowhere else.
 Make the change Jesse asked for and nothing more. If you see something else
 that's off, put it in the PR's handoff or ask, and don't change it silently.
 
-### Fallback: local suite (only when the Vercel preview can't be used)
+### When the Vercel preview cannot be used (isolated local export)
 
-`pnpm qa:visual` builds the app and checks screens against an in-memory
-Supabase stand-in. It is slow (a full web export every run), so always scope
-it with `QA_ONLY=<screen names>` and `QA_SIZES=375x667,393x852`, and never
-run it twice for the same build.
+If authentication or missing test creds block the Vercel preview, **do not skip
+committed screenshots**. Export `main` (in a detached worktree) and the PR
+branch with the CI placeholder env vars (`EXPO_PUBLIC_SUPABASE_URL` and
+`EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`), then run `scripts/visual-qa/run.mjs`
+scoped with `QA_ONLY=<screen names>` across `375x667,393x852,430x932`. It uses
+the built-in in-memory Supabase stand-in (`mock.mjs` / `fixtures.mjs`), same
+court and fixed clock on both revisions. Never run it twice for the same build.
 
 ## 4. Done means
 
 - [ ] `pnpm check` passes.
-- [ ] Preview vs live screenshots taken for every screen on the QA list (section 3).
-- [ ] Every touched screen opened at full size at 375 and 393, compared with
-      its before screenshot; nothing that was right got worse.
+- [ ] Matched `before/` + `after/` screenshots committed under
+      `docs/product/design-qa/<yyyy-mm-dd>-<topic>/` at `375`, `393`, `430`
+      (unaltered raw PNGs).
+- [ ] `pairs/` and `annotated/` created with numbered callouts mapped to exact
+      `file:line` hunks (visible / behavioral / pre-existing), plus a 4-surface
+      continuity strip if shared court components changed.
+- [ ] Every touched screen and annotated image opened at full size; nothing
+      that was right got worse and no callout/header clips.
+- [ ] `measurements.json` + `README.md` committed and indexed in
+      `docs/product/design-qa/README.md`.
 - [ ] Interactions exercised: tap, back, dismiss, swipe, keyboard, loading,
       empty and error where they apply.
-- [ ] The PR has a comment logging each change (what, where, why, which rule)
-      with before and after screenshots, and says what was not checked
-      (device-only behaviour: keyboard, haptics, gestures, safe areas on a
-      real phone).
+- [ ] PR body and checkpoint comment embed immutable commit-SHA
+      `raw.githubusercontent.com` image URLs, log each change (what, where,
+      why, which rule), list pre-existing bugs not changed, and state what was
+      not checked (device-only behaviour: CoreText, keyboard, haptics,
+      gestures, safe areas on a real phone).
 - [ ] The Expo Go preview on the PR has been opened on a phone, or the PR says
       it hasn't.
 

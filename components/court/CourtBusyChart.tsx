@@ -1,5 +1,5 @@
 import { Feather } from "@expo/vector-icons";
-import React from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -110,29 +110,49 @@ export function CourtBusyChart({
     if (selected?.dayOffset !== dayOffset || selected.hour !== hour)
       onSelect?.({ dayOffset, hour });
   };
-  const pan = Gesture.Pan()
-    .enabled(Boolean(onSelect))
-    .activeOffsetX([-8, 8])
-    .failOffsetY([-8, 8])
-    .runOnJS(true)
-    .onStart((e) => scrub(e.x))
-    .onUpdate((e) => scrub(e.x));
-  const tap = Gesture.Tap()
-    .enabled(Boolean(onSelect))
-    .maxDistance(8)
-    .runOnJS(true)
-    .onEnd((e, success) => {
-      if (success) scrub(e.x);
-    });
-  const daySwipe = Gesture.Pan()
-    .enabled(!header)
-    .activeOffsetX([-24, 24])
-    .failOffsetY([-8, 8])
-    .runOnJS(true)
-    .onEnd((e) => {
-      if (Math.abs(e.translationX) > 40)
-        setDay(dayOffset + (e.translationX < 0 ? 1 : -1));
-    });
+  const scrubRef = useRef(scrub);
+  const swipeDayRef = useRef((delta: number) => setDay(dayOffset + delta));
+  useEffect(() => {
+    scrubRef.current = scrub;
+    swipeDayRef.current = (delta: number) => setDay(dayOffset + delta);
+  });
+  const canSelect = Boolean(onSelect);
+  // Memoize gestures so parent re-renders cannot detach an active drag.
+  const pan = useMemo(
+    () =>
+      Gesture.Pan()
+        .enabled(canSelect)
+        .activeOffsetX([-8, 8])
+        .failOffsetY([-8, 8])
+        .runOnJS(true)
+        .onStart((e) => scrubRef.current(e.x))
+        .onUpdate((e) => scrubRef.current(e.x)),
+    [canSelect],
+  );
+  const tap = useMemo(
+    () =>
+      Gesture.Tap()
+        .enabled(canSelect)
+        .maxDistance(8)
+        .runOnJS(true)
+        .onEnd((e, success) => {
+          if (success) scrubRef.current(e.x);
+        }),
+    [canSelect],
+  );
+  const daySwipe = useMemo(
+    () =>
+      Gesture.Pan()
+        .enabled(!header)
+        .activeOffsetX([-24, 24])
+        .failOffsetY([-8, 8])
+        .runOnJS(true)
+        .onEnd((e) => {
+          if (Math.abs(e.translationX) > 40)
+            swipeDayRef.current(e.translationX < 0 ? 1 : -1);
+        }),
+    [header],
+  );
   return (
     <View>
       {!header ? (

@@ -8,7 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { DRAWER_HANDLE_HEIGHT } from "@/lib/courtDrawerLayout";
+import { DRAWER_HANDLE_HEIGHT, DRAWER_PEEK_FALLBACK } from "@/lib/courtDrawerLayout";
 
 import { AppBottomSheetModal } from "./AppBottomSheetModal";
 import { CourtSheetContent } from "./CourtSheetContent";
@@ -50,7 +50,7 @@ export function CourtSheetProvider({
 }) {
   const modalRef = useRef<BottomSheetModal>(null);
   const [args, setArgs] = useState<OpenArgs | null>(null);
-  const [peekHeight, setPeekHeight] = useState(320);
+  const [peekHeight, setPeekHeight] = useState(DRAWER_PEEK_FALLBACK);
   const isOpen = useRef(false);
 
   const openCourtSheet = useCallback((next: OpenArgs) => {
@@ -111,9 +111,10 @@ export function CourtSheetProvider({
             distanceKm={args.distanceKm}
             onNavigate={closeCourtSheet}
             onExpand={expandCourtSheet}
-            onPeekHeight={(height) =>
-              setPeekHeight(Math.ceil(height + DRAWER_HANDLE_HEIGHT))
-            }
+            onPeekHeight={(height) => {
+              const next = Math.ceil(height + DRAWER_HANDLE_HEIGHT);
+              setPeekHeight((prev) => (prev === next ? prev : next));
+            }}
           />
       </AppBottomSheetModal>}
     </CourtSheetContext.Provider>

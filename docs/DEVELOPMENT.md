@@ -93,3 +93,12 @@ export that must contain the real ignored development Supabase configuration.
 The pull request template captures the outcome, risk category, evidence,
 migration/release needs, and next action. Resolve every review conversation or
 explain why the code changed differently before merge.
+
+For any visible/UI change, commit a matched visual checkpoint under
+`docs/product/design-qa/<yyyy-mm-dd>-<topic>/` before handing off the PR:
+unaltered `before/` and `after/` PNGs at `375×667`, `393×852`, and `430×932`;
+side-by-side `pairs/`; `annotated/` copies with numbered callouts mapped to
+exact `file:line` hunks (visible, behavioral, and pre-existing items);
+`measurements.json`; and `README.md`. Pin PR body image embeds to an immutable
+commit SHA and index the folder in `docs/product/design-qa/README.md` (see
+`AGENTS.md` and `.claude/skills/ui-done/SKILL.md`).

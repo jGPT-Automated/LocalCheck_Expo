@@ -2,7 +2,7 @@ import { BottomSheetModal, BottomSheetView } from "@gorhom/bottom-sheet";
 import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
-import { Dimensions, Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet, Text, useWindowDimensions } from "react-native";
 
 import { shortFirstName } from "@/components/match/gameCardModel";
 import { ScoreCard } from "@/components/match/ScoreCard";
@@ -34,6 +34,7 @@ export function GameResultModal({
   onClose: () => void;
 }) {
   const bottomPadding = useSheetBottomPadding();
+  const { height: windowHeight } = useWindowDimensions();
   const router = useRouter();
   const sheetRef = React.useRef<BottomSheetModal>(null);
   const presentedRef = React.useRef(false);
@@ -87,7 +88,7 @@ export function GameResultModal({
     <AppBottomSheetModal
       compactHandle
       dynamic
-      maxDynamicContentSize={Dimensions.get("window").height * 0.86}
+      maxDynamicContentSize={windowHeight * 0.86}
       onDismiss={() => {
         presentedRef.current = false;
         onClose();
