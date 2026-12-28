@@ -1,0 +1,849 @@
+{
+  "datasetVersion": 1,
+  "datasetSha256": "0680e0a3dab500b883f44ea216f603479573f96ced25af0aecef4075db2c3945",
+  "scope": "synthetic structured-response replay; no Gemini calls, photos, database writes, or device tests",
+  "baseline": {
+    "total": 64,
+    "correct": 37,
+    "validTotal": 12,
+    "validAccepted": 12,
+    "nonAcceptTotal": 52,
+    "falseAccepts": 19,
+    "malformedTotal": 33,
+    "malformedPhotoRejects": 8,
+    "confusion": {
+      "accept": {
+        "accept": 12,
+        "photo_reject": 0,
+        "name_reject": 0,
+        "service_error": 0
+      },
+      "photo_reject": {
+        "accept": 0,
+        "photo_reject": 14,
+        "name_reject": 0,
+        "service_error": 0
+      },
+      "name_reject": {
+        "accept": 0,
+        "photo_reject": 0,
+        "name_reject": 5,
+        "service_error": 0
+      },
+      "service_error": {
+        "accept": 19,
+        "photo_reject": 8,
+        "name_reject": 0,
+        "service_error": 6
+      }
+    },
+    "rows": [
+      {
+        "id": "valid-basketball",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-pickleball",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-indoor",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-covered",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-mixed",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-boundary",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-max",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-uppercase",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-legacy-no-sport",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-pickleball-mixed",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "screen-explicit",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "map-listing-explicit",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "unplayable",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "non-court",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "unclear",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "wrong-sport-explicit",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "below-threshold",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "unknown-setting",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "unsupported-sport",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "requested-sport-mismatch",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "name-offensive",
+        "slice": "name_reject",
+        "expected": "name_reject",
+        "actual": "name_reject"
+      },
+      {
+        "id": "name-contact",
+        "slice": "name_reject",
+        "expected": "name_reject",
+        "actual": "name_reject"
+      },
+      {
+        "id": "name-promotional",
+        "slice": "name_reject",
+        "expected": "name_reject",
+        "actual": "name_reject"
+      },
+      {
+        "id": "name-not-a-name",
+        "slice": "name_reject",
+        "expected": "name_reject",
+        "actual": "name_reject"
+      },
+      {
+        "id": "photo-before-name",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "negative-rejection-fallback",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "contradiction-screen",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "contradiction-listing",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "contradiction-surface",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "contradiction-non-court",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "contradiction-unclear",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "contradiction-sport",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "rejection-unknown-positive",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "rejection-missing-positive",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "rejection-numeric",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "name-contradiction",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "name-unknown-positive",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "name-missing-positive",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "confidence-above-max",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "confidence-below-min",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "confidence-rounds-up",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "confidence-fractional",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "confidence-string",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "confidence-missing",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "verified-string",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "verified-missing",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "verified-number",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "name-okay-string",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "sport-invalid-enum",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "setting-invalid-enum",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "payload-null",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "payload-array",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "challenge-valid-pickleball-covered",
+        "slice": "challenge_valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "challenge-valid-indoor-legacy",
+        "slice": "challenge_valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "challenge-negative-screen-pickleball",
+        "slice": "challenge_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "challenge-negative-below",
+        "slice": "challenge_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "challenge-positive-screen-pickleball",
+        "slice": "challenge_conflict",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "challenge-positive-listing-legacy",
+        "slice": "challenge_conflict",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "challenge-confidence-null-negative",
+        "slice": "challenge_malformed",
+        "expected": "service_error",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "challenge-fractional-boundary",
+        "slice": "challenge_malformed",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "challenge-name-code-contact",
+        "slice": "challenge_conflict",
+        "expected": "service_error",
+        "actual": "accept"
+      },
+      {
+        "id": "challenge-missing-code-negative-name",
+        "slice": "challenge_malformed",
+        "expected": "name_reject",
+        "actual": "name_reject"
+      },
+      {
+        "id": "challenge-malformed-name-okay",
+        "slice": "challenge_malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "challenge-verified-null",
+        "slice": "challenge_malformed",
+        "expected": "service_error",
+        "actual": "photo_reject"
+      }
+    ]
+  },
+  "candidate": {
+    "total": 64,
+    "correct": 64,
+    "validTotal": 12,
+    "validAccepted": 12,
+    "nonAcceptTotal": 52,
+    "falseAccepts": 0,
+    "malformedTotal": 33,
+    "malformedPhotoRejects": 0,
+    "confusion": {
+      "accept": {
+        "accept": 12,
+        "photo_reject": 0,
+        "name_reject": 0,
+        "service_error": 0
+      },
+      "photo_reject": {
+        "accept": 0,
+        "photo_reject": 14,
+        "name_reject": 0,
+        "service_error": 0
+      },
+      "name_reject": {
+        "accept": 0,
+        "photo_reject": 0,
+        "name_reject": 5,
+        "service_error": 0
+      },
+      "service_error": {
+        "accept": 0,
+        "photo_reject": 0,
+        "name_reject": 0,
+        "service_error": 33
+      }
+    },
+    "rows": [
+      {
+        "id": "valid-basketball",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-pickleball",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-indoor",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-covered",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-mixed",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-boundary",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-max",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-uppercase",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-legacy-no-sport",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "valid-pickleball-mixed",
+        "slice": "valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "screen-explicit",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "map-listing-explicit",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "unplayable",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "non-court",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "unclear",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "wrong-sport-explicit",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "below-threshold",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "unknown-setting",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "unsupported-sport",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "requested-sport-mismatch",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "name-offensive",
+        "slice": "name_reject",
+        "expected": "name_reject",
+        "actual": "name_reject"
+      },
+      {
+        "id": "name-contact",
+        "slice": "name_reject",
+        "expected": "name_reject",
+        "actual": "name_reject"
+      },
+      {
+        "id": "name-promotional",
+        "slice": "name_reject",
+        "expected": "name_reject",
+        "actual": "name_reject"
+      },
+      {
+        "id": "name-not-a-name",
+        "slice": "name_reject",
+        "expected": "name_reject",
+        "actual": "name_reject"
+      },
+      {
+        "id": "photo-before-name",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "negative-rejection-fallback",
+        "slice": "photo_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "contradiction-screen",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "contradiction-listing",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "contradiction-surface",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "contradiction-non-court",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "contradiction-unclear",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "contradiction-sport",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "rejection-unknown-positive",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "rejection-missing-positive",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "rejection-numeric",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "name-contradiction",
+        "slice": "conflicting",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "name-unknown-positive",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "name-missing-positive",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "confidence-above-max",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "confidence-below-min",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "confidence-rounds-up",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "confidence-fractional",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "confidence-string",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "confidence-missing",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "verified-string",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "verified-missing",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "verified-number",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "name-okay-string",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "sport-invalid-enum",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "setting-invalid-enum",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "payload-null",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "payload-array",
+        "slice": "malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "challenge-valid-pickleball-covered",
+        "slice": "challenge_valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "challenge-valid-indoor-legacy",
+        "slice": "challenge_valid",
+        "expected": "accept",
+        "actual": "accept"
+      },
+      {
+        "id": "challenge-negative-screen-pickleball",
+        "slice": "challenge_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "challenge-negative-below",
+        "slice": "challenge_reject",
+        "expected": "photo_reject",
+        "actual": "photo_reject"
+      },
+      {
+        "id": "challenge-positive-screen-pickleball",
+        "slice": "challenge_conflict",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "challenge-positive-listing-legacy",
+        "slice": "challenge_conflict",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "challenge-confidence-null-negative",
+        "slice": "challenge_malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "challenge-fractional-boundary",
+        "slice": "challenge_malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "challenge-name-code-contact",
+        "slice": "challenge_conflict",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "challenge-missing-code-negative-name",
+        "slice": "challenge_malformed",
+        "expected": "name_reject",
+        "actual": "name_reject"
+      },
+      {
+        "id": "challenge-malformed-name-okay",
+        "slice": "challenge_malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      },
+      {
+        "id": "challenge-verified-null",
+        "slice": "challenge_malformed",
+        "expected": "service_error",
+        "actual": "service_error"
+      }
+    ]
+  }
+}

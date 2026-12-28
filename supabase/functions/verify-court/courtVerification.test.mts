@@ -10,21 +10,20 @@ import {
   validateCourtSubmission,
 } from "./courtVerification.ts";
 
-test("normalizes Gemini output, clamps confidence, and constrains codes", () => {
+test("normalizes coherent Gemini output and constrains negative codes", () => {
   assert.deepEqual(normalizeGeminiResult({
     verified: true,
     sport: "BASKETBALL",
     setting: "OUTDOOR",
-    confidence: 140,
-    rejection_code: "not_a_court",
+    confidence: 100,
+    rejection_code: "NONE",
     name_okay: true,
-    name_code: "offensive",
+    name_code: "NONE",
   }), {
     verified: true,
     sport: "basketball",
     setting: "outdoor",
     confidence: 100,
-    // verified=true forces rejection_code -> "none" and name_code -> "none"
     rejectionCode: "none",
     nameOkay: true,
     nameCode: "none",

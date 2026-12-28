@@ -111,10 +111,13 @@ export function normalizeGeminiResult(payload: unknown): GeminiCourtResult | nul
   const setting = typeof candidate.setting === "string" ? candidate.setting.toLowerCase() : "";
   if (!["basketball", "pickleball", "other", "unclear"].includes(sport)) return null;
   if (!["outdoor", "indoor", "mixed", "outdoor_covered", "unclear"].includes(setting)) return null;
-  if (typeof candidate.name_okay !== "boolean") return null;
-  const confidence = typeof candidate.confidence === "number"
-    ? Math.max(0, Math.min(100, Math.round(candidate.confidence)))
-    : 0;
+  if (typeof candidate.verified !== "boolean" || typeof candidate.name_okay !== "boolean") return null;
+  // The provider schema specifies an integer score in [0, 100]. Rounding or
+  // clamping an invalid score can promote an invalid response past the gate.
+  if (typeof candidate.confidence !== "number"
+    || !Number.isInteger(candidate.confidence)
+    || candidate.confidence < 0 || candidate.confidence > 100) return null;
+  const confidence = candidate.confidence;
   const rawRejection = typeof candidate.rejection_code === "string"
     ? candidate.rejection_code.toLowerCase()
     : "";
@@ -127,6 +130,11 @@ export function normalizeGeminiResult(payload: unknown): GeminiCourtResult | nul
   const nameCode = (NAME_CODES as readonly string[]).includes(rawName)
     ? (rawName as NameCode)
     : "none";
+  // A positive decision must not erase contradictory or missing rejection
+  // signals. Treat the broken model contract as a service error, not a
+  // rejected user photo (the caller cancels the attempt reservation).
+  if (candidate.verified && rawRejection !== "none") return null;
+  if (candidate.verified && candidate.name_okay && rawName !== "none") return null;
   return {
     verified: candidate.verified === true,
     sport: sport as GeminiCourtResult["sport"],

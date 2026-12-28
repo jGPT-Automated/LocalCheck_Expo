@@ -94,6 +94,13 @@ Run the focused backend source and behavior checks:
 pnpm test:backend
 ```
 
+The court verification backend checks also include the labeled synthetic
+response evaluation. To inspect the confusion matrix and all per-case decisions,
+run `pnpm eval:court-verification`; see the
+[evaluation report](evals/court-verification/README.md) for exact baseline
+reproduction and the separate live-image evaluation plan.
+
+
 Before release approval, inspect the live cloud migration ledger, relevant
 tables, functions, policies, extensions, and deployed Edge Functions read-only;
 record the comparison in the pull request. Do not apply a migration or deploy a

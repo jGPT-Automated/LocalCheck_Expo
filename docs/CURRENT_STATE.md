@@ -1,5 +1,18 @@
 # Current state
 
+## December 27 — court-verification evaluation (branch, not live)
+
+**On branch `codex/court-verification-eval`:** Added 64 labeled synthetic
+Gemini response cases, baseline/candidate logs and a backend regression gate.
+The revised normalizer routes contradictory positive verdicts and malformed
+confidence/verification to the existing service-error path, avoiding both
+acceptance and consumption of a user photo attempt. On this suite, correct
+decisions improved 37/64 to 64/64, false accepts 19/52 to 0/52, and valid acceptance
+stayed 12/12. Promptfoo 0.128.0 also reproduced all 128 decisions (101 pass,
+27 expected baseline fails, zero provider errors). See [evaluation report](evals/court-verification/README.md). This
+is offline guardrail evidence only; no live photo/model run, backend deployment,
+user-impact, or device proof. Review before any release.
+
 ## December 22 (follow-up) — proper flex/font metrics & sheet gesture fix
 
 **Build 48 (`1.0.4 (48)`, run `51160784366`, commit `100c639`)** succeeded and
