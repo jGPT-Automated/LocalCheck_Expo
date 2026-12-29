@@ -87,6 +87,16 @@ Deployed on 2026-10-14 (Supabase function list): `delete-account` v6,
 `verify-court` now writes through `create_live_court_submission_v4`
 (`supabase/functions/verify-court/index.ts:450`).
 
+**Branch only (Dec 27):** A malformed verification flag or confidence outside
+the provider integer contract, or a purported positive response with a missing
+or contradictory rejection/approval code, now yields an invalid normalized
+result. The existing service-error branch cancels the attempt reservation; no
+RPC schema or deployment change is included. See the
+[structured-response evaluation report](evals/court-verification/README.md)
+for 64 synthetic cases, baseline/candidate decisions, and remaining live-model
+verification requirements.
+
+
 Keep service-role and provider secrets in Supabase; public Expo variables never
 contain them. Test pure request/delivery logic from source. After explicit
 release approval, deploy one named function at a time and verify its
