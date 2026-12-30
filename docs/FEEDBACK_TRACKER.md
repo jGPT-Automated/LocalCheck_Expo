@@ -1,5 +1,19 @@
 # Feedback & polish tracker
 
+## December 30 — premium terrain visuals (`claude/terrain-geofence`)
+
+Jesse (Oct 22): the Kokonut terrain "is the exact style that could enhance a
+lot of the cookie cutter, simple graphics/placeholders", starting with the
+onboarding check-in disclosure; asked to reference the component rather than
+guess.
+
+- 🚧 Auto check-in circle → block terrain (`GeofenceVisual`), ported from
+  Kokonut's code. On branch; web-checked at two sizes, not on device.
+- ⬜ Court Info header: terrain court or live 3D Mapbox (decision pending).
+- ⬜ Gemini court render from the verification photo (prompt test pending; the
+  render needs a storage bucket + column, the photo itself is not kept).
+- ⬜ Other placeholder graphics to move to the terrain style (list pending).
+
 ## December 22 (Build 48 device review) — court hero/card/drawer system fix (`codex/fix-ios-court-header-alignment`)
 
 - ✅ Replaced crushed `Oswald` `lineHeight`, fixed heights, negative margins,

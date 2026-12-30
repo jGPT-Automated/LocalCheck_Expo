@@ -109,7 +109,9 @@ export function handleRest(method, url, headers) {
   const u = new URL(url);
   const path = u.pathname.replace(/^\/rest\/v1\//, "");
   if (path.startsWith("rpc/")) return rpc(path.slice(4), u);
-  if (method !== "GET" && method !== "HEAD") return { status: 201, body: method === "DELETE" ? "" : "[]" };
+  // An update answers with the rows it matched, like PostgREST with
+  // return=representation, so screens that check the write succeeded go on.
+  if (method !== "GET" && method !== "HEAD" && method !== "PATCH") return { status: 201, body: method === "DELETE" ? "" : "[]" };
   const table = path;
   let rows = [...(tables[table] ?? [])];
   const spec = parseSelect(u.searchParams.get("select"));

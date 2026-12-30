@@ -1,5 +1,33 @@
 # Current state
 
+## December 30 — auto check-in circle as a block terrain (on branch)
+
+**On branch `claude/terrain-geofence` (JS-only, no new native module, can ship
+by OTA to Build 48):** the auto check-in circle (`GeofenceVisual`, shown in
+onboarding step 3 and both auto check-in sheets) is now a small 3D block
+terrain ported from Kokonut UI's Activity Terrain (MIT): the court slab in the
+middle, the 150 m circle in orange on low ground, blocks for the streets
+around. It tilts up from flat once, rising in a wave out from the court, and a
+sideways drag turns it and springs back. Reduce Motion shows the resting view.
+- `lib/terrainGeometry.ts` — the ported camera, visible-face, shading and
+  easing math, returning polygons for `react-native-svg` (tested,
+  `lib/terrainGeometry.test.mts`, in `test:release-models`).
+- `lib/geofenceTerrainModel.ts` — the fixed, seeded scene (illustrative; the
+  same for every court).
+- `constants/colors.ts` — `terrain0`–`terrain4` grey ramp.
+- `scripts/visual-qa/mock.mjs` — PATCH now answers with the matched rows, so
+  the harness can walk onboarding past step 1;
+  `scripts/visual-qa/screens.mjs` adds `onboarding-auto-check-in`.
+- Checked on the web export at 393×852 and 375×667 (signed-in harness,
+  onboarding walked to step 3). **Not yet tested on a phone.**
+
+Verified facts behind the choices (Dec 30): the Mapbox Static Images API does
+not support the Standard style (no 3D buildings in a static image); the live
+`@rnmapbox/maps` map can show 3D buildings and landmarks through
+`StyleImport` but does not run in Expo Go. `gemini-3.1-flash-image-preview`
+was shut down June 25, 2026; `gemini-nano-banana-3` is Google's named
+replacement ($0.0336 per 1K image).
+
 ## December 22 (follow-up) — proper flex/font metrics & sheet gesture fix
 
 **Build 48 (`1.0.4 (48)`, run `51160784366`, commit `100c639`)** succeeded and
