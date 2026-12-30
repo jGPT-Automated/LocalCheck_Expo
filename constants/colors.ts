@@ -64,6 +64,13 @@ export const Colors = {
   liveInk: "#FF7B4B",
   inkSoft: "#D1D1D9",
   checkOutDot: "#4D4D56",
+  // Terrain blocks (drawn 3D scenes, after Kokonut UI's Activity Terrain):
+  // ground → tallest. Neutral greys so the accent stays the only colour.
+  terrain0: "#1C1C22",
+  terrain1: "#2B2B33",
+  terrain2: "#3C3C46",
+  terrain3: "#575762",
+  terrain4: "#7C7C88",
   // Planned-visit heat ramp (Week heatmap, drawer Today bars): fewer → more.
   heat1: "rgba(252,76,2,0.2)",
   heat2: "rgba(252,76,2,0.38)",

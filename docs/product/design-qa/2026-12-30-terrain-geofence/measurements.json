@@ -1,0 +1,120 @@
+{
+  "before": {
+    "375x667": {
+      "card": {
+        "x": 20,
+        "y": 257,
+        "w": 335,
+        "h": 167
+      },
+      "leftGutter": 20,
+      "rightGutter": 20,
+      "caption": {
+        "centreOffset": -0.0078125,
+        "fontSize": "11px"
+      },
+      "art": {
+        "w": 333,
+        "h": 132
+      },
+      "sideScroll": false
+    },
+    "393x852": {
+      "card": {
+        "x": 20,
+        "y": 237,
+        "w": 353,
+        "h": 167
+      },
+      "leftGutter": 20,
+      "rightGutter": 20,
+      "caption": {
+        "centreOffset": -0.0078125,
+        "fontSize": "11px"
+      },
+      "art": {
+        "w": 351,
+        "h": 132
+      },
+      "sideScroll": false
+    },
+    "430x932": {
+      "card": {
+        "x": 20,
+        "y": 237,
+        "w": 390,
+        "h": 167
+      },
+      "leftGutter": 20,
+      "rightGutter": 20,
+      "caption": {
+        "centreOffset": -0.0078125,
+        "fontSize": "11px"
+      },
+      "art": {
+        "w": 388,
+        "h": 132
+      },
+      "sideScroll": false
+    }
+  },
+  "after": {
+    "375x667": {
+      "card": {
+        "x": 20,
+        "y": 257,
+        "w": 335,
+        "h": 203
+      },
+      "leftGutter": 20,
+      "rightGutter": 20,
+      "caption": {
+        "centreOffset": -0.0078125,
+        "fontSize": "11px"
+      },
+      "art": {
+        "w": 333,
+        "h": 176
+      },
+      "sideScroll": false
+    },
+    "393x852": {
+      "card": {
+        "x": 20,
+        "y": 237,
+        "w": 353,
+        "h": 203
+      },
+      "leftGutter": 20,
+      "rightGutter": 20,
+      "caption": {
+        "centreOffset": -0.0078125,
+        "fontSize": "11px"
+      },
+      "art": {
+        "w": 351,
+        "h": 176
+      },
+      "sideScroll": false
+    },
+    "430x932": {
+      "card": {
+        "x": 20,
+        "y": 237,
+        "w": 390,
+        "h": 203
+      },
+      "leftGutter": 20,
+      "rightGutter": 20,
+      "caption": {
+        "centreOffset": -0.0078125,
+        "fontSize": "11px"
+      },
+      "art": {
+        "w": 388,
+        "h": 176
+      },
+      "sideScroll": false
+    }
+  }
+}

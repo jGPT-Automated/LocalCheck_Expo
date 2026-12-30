@@ -648,10 +648,23 @@ data contracts, accessibility labels, and installed SDK-compatible primitives:
 - [Mobbin sports patterns](https://mobbin.com/explore/mobile/app-categories/sports)
   — concise score, ranking, card, and team hierarchy used as cross-product
   pattern evidence rather than a visual template.
+- [Kokonut UI Activity Terrain](https://kokonutui.com/docs/cards/activity-terrain)
+  (MIT) — isometric block terrain: camera, face shading, wave rise, drag to
+  turn. Its canvas code is ported to pure math in `lib/terrainGeometry.ts` and
+  drawn with `react-native-svg`; first used by `GeofenceVisual` (Dec 30).
 
 Reference code never overrides LocalCheck's supported Expo runtime or backend
 contract. If a source requires a newer native runtime, reproduce the proven
 interaction with supported installed primitives and record that decision here.
+
+### Terrain scenes
+
+Drawn 3D scenes use the terrain style only: neutral `terrain0`–`terrain4`
+blocks (taller is lighter), faces darkened by tone (top 0, front 0.22, side
+0.38), and the accent reserved for the one thing the scene is about (the
+check-in circle and court). Scenes rest at pitch 56°, yaw 18°; they animate
+once on entry and on drag only, never loop. A scene that is illustrative says
+so in code and never implies real buildings or data.
 
 ## Accessibility and verification
 
