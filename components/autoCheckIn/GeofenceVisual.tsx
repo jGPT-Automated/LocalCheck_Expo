@@ -1,5 +1,5 @@
 import React from "react";
-import { AccessibilityInfo, type LayoutChangeEvent, PanResponder, StyleSheet, Text, View } from "react-native";
+import { type LayoutChangeEvent, PanResponder, StyleSheet, Text, View } from "react-native";
 import Svg, { G, Path } from "react-native-svg";
 
 import { Colors } from "@/constants/colors";
@@ -36,7 +36,6 @@ import {
 
 const H = 176;
 const PADDING = 14;
-const INTRO_MS = 1300;
 const SCENE = buildScene();
 const RING = ringPoints();
 const LEVELS = [Colors.terrain0, Colors.terrain1, Colors.terrain2, Colors.terrain3, Colors.terrain4].map(hexToRgb);
@@ -51,13 +50,14 @@ const REST: View3d = { yaw: YAW_TERRAIN, pitch: PITCH_TERRAIN, lift: 1 };
  * The circle auto check-in watches (D48), drawn as a small block terrain in
  * the style of Kokonut UI's Activity Terrain: the court in the middle, the
  * 150 m circle around it in orange, low ground inside, blocks standing for
- * the streets outside. It tilts up from flat once (a wave rising out from
- * the court) and a sideways drag turns it, springing back. Drawn, not a map,
+ * the streets outside. It opens at rest (D42); a sideways drag turns it and
+ * it springs back. Drawn, not a map,
  * so it reads the same everywhere and costs nothing to show.
  */
 export function GeofenceVisual({ courtName }: { courtName: string }) {
   const [width, setWidth] = React.useState(0);
-  const [view, setView] = React.useState<View3d>({ yaw: 0, pitch: 0, lift: 0 });
+  // Opens at rest (D42: nothing animates on open); only a drag moves it.
+  const [view, setView] = React.useState<View3d>(REST);
   const viewRef = React.useRef(view);
   viewRef.current = view;
   const raf = React.useRef(0);
@@ -86,18 +86,7 @@ export function GeofenceVisual({ courtName }: { courtName: string }) {
     raf.current = requestAnimationFrame(step);
   }, []);
 
-  React.useEffect(() => {
-    let cancelled = false;
-    void AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
-      if (cancelled) return;
-      if (reduce) setView(REST);
-      else settle(INTRO_MS);
-    });
-    return () => {
-      cancelled = true;
-      stop();
-    };
-  }, [settle]);
+  React.useEffect(() => stop, []);
 
   const pan = React.useMemo(
     () =>

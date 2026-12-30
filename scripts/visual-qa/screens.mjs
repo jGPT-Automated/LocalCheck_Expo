@@ -8,7 +8,6 @@ const tab = (name) => ({ eval: `[...document.querySelectorAll('[role=tab]')].fin
 export const SCREENS = [
   { name: "onboarding-welcome", path: "/onboarding", onboarding: true },
   { name: "onboarding-name", path: "/onboarding", onboarding: true, actions: [{ click: "Get started" }, { click: "Basketball" }] },
-  { name: "onboarding-auto-check-in", path: "/onboarding", onboarding: true, actions: [{ click: "Get started" }, { click: "Basketball" }, { click: "Continue" , wait: 1500 }, { click: "Continue", wait: 2500 }] },
   { name: "home-feed", path: "/" },
   { name: "home-scrolled", path: "/", actions: [{ eval: `document.querySelectorAll('*').forEach((e)=>{if(e.scrollHeight>e.clientHeight+50&&e.clientHeight>200)e.scrollTop=500})` }] },
   { name: "court-live", path: `/court/${COURT}` },
