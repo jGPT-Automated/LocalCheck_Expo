@@ -20,9 +20,30 @@ decisions. It defines the actors, a fixed cast for the scenario tables, both
 timelines, the Cancel and Silence grace-window actions, and full matrices for a
 friend, a non-friend and the arriver.
 
-The spec separates **gaps logged** (G1–G3: court subscriptions are not built;
+An external review of the model against `main` found one error in it and three
+omissions, all confirmed against source and since corrected. The error: the spec
+claimed visibility is chosen per check-in. It is not. `profiles.visibility`
+(`20260906160414_profile_visibility.sql:19`, default `public`) is an **account**
+setting, the only visibility picker in the app (`app/settings.tsx:497`), and
+both check-in paths stamp it onto the row at creation —
+`context/AppContext.tsx:617` and `20261012180000_qstash_timers.sql:456`. The
+omissions: check-out was declared in scope and modelled nowhere; `courts.is_test`
+hides check-ins and feed events exactly as hidden accounts do, so it belongs in
+the same gate; and `profiles.local_court_id` confines auto check-in to one court
+(`20261009120000_auto_check_in.sql:117-123` returns `not_local` for any other).
+
+Modelling check-out surfaced two findings the review did not name.
+`auto_check_in_leave` filters on `source = 'auto'`
+(`20261009120000_auto_check_in.sql:176-183`), so **walking away does not end a
+manual check-in** — it stands until tapped out or until the backstop, up to 45
+minutes of a court feed showing someone who has left. And three of the four
+exits write no notification at all; only the backstop timer does.
+
+The spec separates **gaps logged** (G1–G6: court subscriptions are not built;
 there is no "inbox, not phone" option for friends' check-ins; the sharing
-switch is stored as an auto-check-in setting but governs every check-in) from
+switch is stored as an auto-check-in setting but governs every check-in; walking
+away does not end a manual check-in; three of four exits are silent; changing
+your visibility does not rewrite past check-ins) from
 **decisions needed** (D1: one check-out backstop window or the current 45/90
 split — Jesse has said it should be one; D2: whether Silence also hides the
 court feed entry). Only D1 and D2 block the gap analysis.

@@ -73,15 +73,26 @@ is unrelated.
 
 | Attribute | Where | Default | Controls |
 |---|---|---|---|
-| check-in visibility | `check_ins.visibility` | `public` | Channel 1 — who can see it |
+| **Who can see me** | `profiles.visibility` | `public` | Channel 1 — the account setting, and the only place a player picks it |
+| check-in visibility | `check_ins.visibility` | copied | Channel 1 — a *stamp* of the setting above, taken when the check-in is created |
 | `share_auto_check_ins` | `profiles` | **false** | Channel 2 for friends — whether friends are told at all |
 | `push_notifications_enabled` | `profiles` | false | Channel 3 for their **own** notices only |
 | auto check-in enabled | device geofence | off | whether arrival is detected without a tap |
+| `local_court_id` | `profiles` | null | auto check-in fires at this one court and nowhere else |
 | `account_tag` | `profiles` | null | a test account reaches only insiders |
 
-Note the split: visibility is **per check-in**, sharing is **per account**. A
-player can post a public check-in that notifies nobody (sharing off), and a
-friends-only check-in that notifies every friend (sharing on).
+**Visibility is one account setting, stamped onto each check-in.** There is no
+per-check-in visibility picker anywhere in the check-in flow. The player sets it
+once in Settings (`app/settings.tsx:497`), and both paths copy that value when
+the row is created — manual at `context/AppContext.tsx:617`, automatic at
+`20261012180000_qstash_timers.sql:456` (`coalesce(p.visibility, 'public')`).
+`profiles.visibility` is the dial; `check_ins.visibility` is the stamp.
+
+Two consequences worth stating in the product. Sharing is still independent of
+visibility, so a player can post a public check-in that notifies nobody (sharing
+off) or a friends-only one that notifies every friend (sharing on). And because
+the stamp is taken at creation, changing the setting does **not** rewrite
+check-ins that already happened — see gap G6.
 
 > **Trap.** `push_notifications_enabled` exists on **two** tables. The live one
 > is `profiles.push_notifications_enabled` (default `false`), which the push
@@ -239,7 +250,7 @@ flowchart TD
   G0 -->|no| G1{"1 · Blocked either way?"}
 
   G1 -->|yes| NO["Nothing. No feed, no row, no ping."]
-  G1 -->|no| G2{"2 · Hidden account,<br/>viewer an outsider?"}
+  G1 -->|no| G2{"2 · Hidden account or<br/>test court, viewer an outsider?"}
 
   G2 -->|yes| NO
   G2 -->|no| G3{"3 · Visibility"}
@@ -328,16 +339,30 @@ it; it does not say who was *interrupted*.
 The same four facts appear on each row of the player's own activity history, so
 the question "was that one public?" is answerable after the fact.
 
-### 6.6 Check-out
+### 6.6 Check-out — how a session ends
 
-Check-out follows the same three channels and R2: the arriver always gets their
-own row, nobody else is notified, and the row states the visibility the session
-was posted at. A check-out the player performed and a check-out a timer
-performed produce the same row, differing only in wording.
+Arriving has an audience. Leaving does not. **Nobody but the arriver is ever
+told about a check-out**, so gates 1 to 7 have no work to do. R2 applies in
+full: every exit writes the arriver their own row, stating the visibility the
+session ran at, how many people were told when it started, and how it ended.
 
-One backstop window, not two. A check-in ends automatically after a single
-fixed period regardless of whether it began manually or automatically — see
-open decision D1.
+There are four exits, and today they do not behave alike.
+
+| Exit | What fires it | Closes | Arriver's row | Today |
+|---|---|---|---|---|
+| Tap Check out | the player | any check-in | required | **nothing is written** (`public.check_out`, `20260723034511:656+`) |
+| Leave the circle | geofence exit | **auto only** | required | **silent** (`auto_check_in_leave`, `20261009120000:176-183`) |
+| Backstop timer | 45 or 90 min | any check-in | required | writes a row (`private.end_check_in`, `20261012200000:25-63`) |
+| Local court changed | settings | old court's auto check-in | required | **silent** (`end_auto_check_in_on_court_change`, `20261009120000:427-435`) |
+
+**Walking away does not end a manual check-in.** `auto_check_in_leave` filters
+on `source = 'auto'`, so a tapped check-in stands until the player taps out or
+the backstop fires — up to 45 minutes of a court feed showing someone who has
+gone home. Presence is the product's core claim, which makes this a correctness
+problem rather than tidying. See gap G4.
+
+One backstop window, not two. A check-in should end automatically after a single
+fixed period regardless of how it began — see decision D1.
 
 ---
 
@@ -350,6 +375,9 @@ Things this model names that the product does not have. Logged, not designed.
 | **G1** | **Court subscriptions do not exist.** There is no way for a stranger to be told about a public check-in, because following a court is not built: no table, no settings surface, no notification type. §6.3 is complete without it, and nothing in this spec depends on it. Parked. |
 | **G2** | **No "inbox, not phone" option for friends' check-ins.** Turning the preference off stops the row at gate 5. There is no setting that keeps the row and drops only the ping. R1 says push governs the channel rather than the content, so this may be correct, but it is a real hole in the settings surface. |
 | **G3** | **"Share my check-ins" is stored as an auto-check-in setting** (`share_auto_check_ins`) but governs gate 4 for every check-in in this model. It is an account-level broadcast switch and should be named as one. |
+| **G4** | **Walking away does not end a manual check-in.** The geofence exit closes automatic check-ins only (`source = 'auto'`), so a tapped check-in can sit on the court feed for up to 45 minutes after the player has left. |
+| **G5** | **Three of the four exits are silent.** Only the backstop timer writes anything when a session ends. Tapping out, leaving the circle and changing your local court all close the check-in without a word, leaving the player's own history with arrivals that have no matching departures. |
+| **G6** | **Changing your visibility does not rewrite the past.** Visibility is stamped onto each check-in at creation, so switching the account setting to Friends leaves yesterday's public check-ins public. Defensible as a record of what was true at the time, but a player switching to Private may expect the opposite, and nothing in the app says which it is. |
 
 ## 8. Decisions needed
 
