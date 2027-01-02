@@ -20,10 +20,20 @@ decisions. It defines the actors, a fixed cast for the scenario tables, both
 timelines, the Cancel and Silence grace-window actions, and full matrices for a
 friend, a non-friend and the arriver.
 
-Five open product decisions are recorded there and block the gap analysis.
-Two need Jesse: whether the automatic check-out backstop stays split at 45
-minutes for manual and 90 for automatic (he has said it should not), and
-whether Silence also hides the court feed entry.
+The spec separates **gaps logged** (G1–G3: court subscriptions are not built;
+there is no "inbox, not phone" option for friends' check-ins; the sharing
+switch is stored as an auto-check-in setting but governs every check-in) from
+**decisions needed** (D1: one check-out backstop window or the current 45/90
+split — Jesse has said it should be one; D2: whether Silence also hides the
+court feed entry). Only D1 and D2 block the gap analysis.
+
+Its who-hears-about-it cascade is eight gates, walked per recipient: self,
+blocked, hidden account, visibility, sharing-and-not-silenced, the recipient's
+own alert preference, the two-hour per-friend cap, and finally push plus a
+registered device — which decides only whether a ping accompanies the row,
+never whether the row exists. A rendered version of the model is at
+<https://claude.ai/artifact/RCMxbsh8UfqAGEGVPtpaJw>; the repo file is the
+source of truth.
 
 Two facts established while writing it, both read from source:
 - **Court notification subscriptions do not exist.** No table, no app code.

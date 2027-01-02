@@ -229,29 +229,45 @@ check-in sets the visibility to private before tapping.
 
 Evaluated per recipient. The first gate that fails ends it.
 
+Eight gates, walked in order. Gates 1 and 2 are absolute, gate 3 settles the feed,
+gates 4 to 6 settle the inbox, and gate 7 settles the phone and only the phone.
+
 ```mermaid
 flowchart TD
-  S["Jesse posts a check-in"] --> B{"Blocked either way?"}
-  B -->|yes| NO["Nothing. No feed, no row, no ping."]
-  B -->|no| V{"Visibility"}
+  S["Jesse posts a check-in"] --> G0{"0 · Recipient is Jesse?"}
+  G0 -->|yes| SELF["Own feed, inbox row ALWAYS,<br/>ping if push on. Rule 2."]
+  G0 -->|no| G1{"1 · Blocked either way?"}
 
-  V -->|private| OWN["Jesse only"]
-  V -->|friends| FR{"Accepted friendship?"}
-  V -->|public| SEE["Everyone can SEE it on the feed"]
+  G1 -->|yes| NO["Nothing. No feed, no row, no ping."]
+  G1 -->|no| G2{"2 · Hidden account,<br/>viewer an outsider?"}
 
-  FR -->|no| NO2["Cannot see it. Never notified."]
+  G2 -->|yes| NO
+  G2 -->|no| G3{"3 · Visibility"}
+
+  G3 -->|private| NO2["Cannot see it. Never notified."]
+  G3 -->|friends| FR{"Accepted friendship?"}
+  G3 -->|public| SEE["Can SEE it on the feed"]
+  FR -->|no| NO2
   FR -->|yes| SEE
 
-  SEE --> SH{"Jesse's sharing on,<br/>and not Silenced?"}
-  SH -->|no| FEEDONLY["Feed only. No row, no ping."]
-  SH -->|yes| WANT{"Recipient is a friend<br/>who wants check-in alerts?"}
+  SEE --> G4{"4 · Jesse sharing,<br/>and not Silenced?"}
+  G4 -->|no| FEEDONLY["Feed only. No row, no ping."]
+  G4 -->|yes| G5{"5 · Accepted friend who<br/>wants check-in alerts?"}
 
-  WANT -->|no| FEEDONLY
-  WANT -->|yes| ROW["Inbox row created"]
-  ROW --> PUSH{"Recipient's push on<br/>and device registered?"}
-  PUSH -->|yes| PING["Row plus a ping"]
-  PUSH -->|no| ROWONLY["Row only — waiting when they look"]
+  G5 -->|no| FEEDONLY
+  G5 -->|yes| G6{"6 · Already had one from<br/>Jesse within 2 hours?"}
+
+  G6 -->|yes| FEEDONLY
+  G6 -->|no| ROW["Inbox row created"]
+
+  ROW --> G7{"7 · Push on and a<br/>device registered?"}
+  G7 -->|yes| PING["Row plus a ping"]
+  G7 -->|no| ROWONLY["Row only — waiting when they look"]
 ```
+
+Read the right-hand outcomes downward and they are a complete list of every way a
+person can end up not hearing about a check-in. Only gate 7 concerns push; every
+gate above it decides whether there is anything to deliver.
 
 ### 6.2 Full matrix — a friend as recipient
 
@@ -325,7 +341,17 @@ open decision D1.
 
 ---
 
-## 7. Open decisions
+## 7. Gaps logged
+
+Things this model names that the product does not have. Logged, not designed.
+
+| # | Gap |
+|---|---|
+| **G1** | **Court subscriptions do not exist.** There is no way for a stranger to be told about a public check-in, because following a court is not built: no table, no settings surface, no notification type. §6.3 is complete without it, and nothing in this spec depends on it. Parked. |
+| **G2** | **No "inbox, not phone" option for friends' check-ins.** Turning the preference off stops the row at gate 5. There is no setting that keeps the row and drops only the ping. R1 says push governs the channel rather than the content, so this may be correct, but it is a real hole in the settings surface. |
+| **G3** | **"Share my check-ins" is stored as an auto-check-in setting** (`share_auto_check_ins`) but governs gate 4 for every check-in in this model. It is an account-level broadcast switch and should be named as one. |
+
+## 8. Decisions needed
 
 These block the gap analysis, because the spec cannot be diffed against the
 database until they are settled.
@@ -333,14 +359,11 @@ database until they are settled.
 | # | Decision | Options | Recommendation |
 |---|---|---|---|
 | **D1** | The automatic check-out backstop is 45 minutes for manual check-ins and 90 for automatic. One window or two? | one window; or keep two | **One.** Two windows for the same notice is the inconsistency this spec exists to remove. 90 minutes for both. |
-| **D2** | Does **Silence** also hide the check-in from the court feed? | feed keeps it; or feed hides it too | **Feed keeps it.** Silence is about not summoning people; hiding is what Private and Cancel are for. |
-| **D3** | Court subscriptions do not exist. Build them? | build; or drop from the model | **Defer past MVP.** It is a new table, new settings surface and a new notification type, and §6.3 works without it. |
-| **D4** | `notify_friend_check_ins` off currently means no row is ever created. Should it instead mean "row, no ping"? | no row; or row without ping | **No row.** Off means not interested, and R1 governs the channel, not the content. But it does mean there is no "inbox only" option for friend check-ins specifically. |
-| **D5** | Does `share_auto_check_ins` govern manual check-ins too, now that they notify? | one setting for both; or split | **One setting.** Rename it in the UI to "Share my check-ins" — it is an account-level broadcast switch, not an auto-only one. |
+| **D2** | Does **Silence** also hide the check-in from the court feed? | feed keeps it; or feed hides it too | **Feed keeps it.** Silence stops the telling; Private and Cancel are what stop the seeing. |
 
 ---
 
-## 8. Relationship to other documents
+## 9. Relationship to other documents
 
 - `ELO_AND_NOTIFICATIONS.md` is the notification product contract and already
   states the rule this spec builds on: *"The durable Supabase inbox is source
@@ -350,3 +373,6 @@ database until they are settled.
 - `docs/CURRENT_STATE.md` and `docs/ARCHITECTURE.md` remain engineering truth.
   This file is product intent and does not describe what ships today.
 - The notifications defect backlog is tracked outside the repo.
+- A rendered version of this model, with the gate cascade and scenario matrices
+  drawn out, is at <https://claude.ai/artifact/RCMxbsh8UfqAGEGVPtpaJw>. This
+  file stays the source of truth; that page follows it.
