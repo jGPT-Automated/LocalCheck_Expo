@@ -33,6 +33,11 @@ The durable Supabase inbox is source of truth. Phone push is optional delivery.
 MVP event types are friend request/acceptance, run invite, score review,
 confirmation, dispute/hold, revision, and voiding.
 
+Check-in notifications were added after this list was written and are not in
+it. Their intended behaviour — feed visibility, who is notified, and the
+grace window — is specified in `CHECK_IN_VISIBILITY.md`, which is proposed and
+not yet implemented. This list should be updated when that spec lands.
+
 Presentation is intentionally split by whether the player still owes an
 action:
 
