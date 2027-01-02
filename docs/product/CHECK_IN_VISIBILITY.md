@@ -62,8 +62,8 @@ flowchart LR
 |---|---|---|
 | `id`, `name`, `short_name` | `public.courts` | names the check-in |
 | `is_archived` | `public.courts` | cannot be checked into |
-| `is_test` | `public.courts` | RLS-hides the court and its activity from ordinary players |
-| **subscribers** | **does not exist** | see §7, open decision D3 |
+| `is_test` | `public.courts` | not part of the flow — see §7, N1 |
+| **subscribers** | **does not exist** | not built — see §8, gap G1 |
 
 A court has no followers, watchers or subscribers today. There is no table and
 no app code for it. `public.subscriptions` is the RevenueCat billing table and
@@ -79,7 +79,7 @@ is unrelated.
 | `push_notifications_enabled` | `profiles` | false | Channel 3 for their **own** notices only |
 | auto check-in enabled | device geofence | off | whether arrival is detected without a tap |
 | `local_court_id` | `profiles` | null | auto check-in fires at this one court and nowhere else |
-| `account_tag` | `profiles` | null | a test account reaches only insiders |
+| `account_tag` | `profiles` | null | not part of the flow — see §7, N1 |
 
 **Visibility is one account setting, stamped onto each check-in.** There is no
 per-check-in visibility picker anywhere in the check-in flow. The player sets it
@@ -92,7 +92,7 @@ Two consequences worth stating in the product. Sharing is still independent of
 visibility, so a player can post a public check-in that notifies nobody (sharing
 off) or a friends-only one that notifies every friend (sharing on). And because
 the stamp is taken at creation, changing the setting does **not** rewrite
-check-ins that already happened — see gap G6.
+check-ins that already happened — see gap G6 in §8.
 
 > **Trap.** `push_notifications_enabled` exists on **two** tables. The live one
 > is `profiles.push_notifications_enabled` (default `false`), which the push
@@ -109,7 +109,7 @@ check-ins that already happened — see gap G6.
 | `notify_friend_check_ins` | `profiles` | **true** | Channel 2 — wants friend check-in rows |
 | `push_notifications_enabled` | `profiles` | false | Channel 3 — row only, or row plus ping |
 | blocked either way | `users_are_blocked` | no | suppresses all three channels |
-| `account_tag` | `profiles` | null | insider tags receive from test accounts |
+| `account_tag` | `profiles` | null | not part of the flow — see §7, N1 |
 
 ---
 
@@ -240,44 +240,45 @@ check-in sets the visibility to private before tapping.
 
 Evaluated per recipient. The first gate that fails ends it.
 
-Eight gates, walked in order. Gates 1 and 2 are absolute, gate 3 settles the feed,
-gates 4 to 6 settle the inbox, and gate 7 settles the phone and only the phone.
+Six gates, walked in order, and every one of them is something a player could
+explain. Gate 1 is absolute, gate 2 settles the feed, gates 3 and 4 settle the
+inbox — one is the arriver's choice and the other the recipient's — and gate 5
+settles the phone and only the phone.
+
+Mechanisms that exist in the database but that no player chooses (hidden
+accounts, test courts, the two-hour per-friend cap) are deliberately **not**
+gates here. They are recorded in §8, because this document states intent; the
+gap analysis is where everything the code does has to be accounted for.
 
 ```mermaid
 flowchart TD
   S["Jesse posts a check-in"] --> G0{"0 · Recipient is Jesse?"}
-  G0 -->|yes| SELF["Own feed, inbox row ALWAYS,<br/>ping if push on. Rule 2."]
+  G0 -->|yes| SELF["Own feed, inbox row ALWAYS,<br/>ping if push on and not Silenced. Rule 2."]
   G0 -->|no| G1{"1 · Blocked either way?"}
 
   G1 -->|yes| NO["Nothing. No feed, no row, no ping."]
-  G1 -->|no| G2{"2 · Hidden account or<br/>test court, viewer an outsider?"}
+  G1 -->|no| G2{"2 · Visibility"}
 
-  G2 -->|yes| NO
-  G2 -->|no| G3{"3 · Visibility"}
-
-  G3 -->|private| NO2["Cannot see it. Never notified."]
-  G3 -->|friends| FR{"Accepted friendship?"}
-  G3 -->|public| SEE["Can SEE it on the feed"]
+  G2 -->|private| NO2["Cannot see it. Never notified."]
+  G2 -->|friends| FR{"Accepted friendship?"}
+  G2 -->|public| SEE["Can SEE it on the feed"]
   FR -->|no| NO2
   FR -->|yes| SEE
 
-  SEE --> G4{"4 · Jesse sharing,<br/>and not Silenced?"}
-  G4 -->|no| FEEDONLY["Feed only. No row, no ping."]
-  G4 -->|yes| G5{"5 · Accepted friend who<br/>wants check-in alerts?"}
+  SEE --> G3{"3 · Jesse sharing,<br/>and not Silenced?"}
+  G3 -->|no| FEEDONLY["Feed only. No row, no ping."]
+  G3 -->|yes| G4{"4 · Accepted friend who<br/>wants check-in alerts?"}
 
-  G5 -->|no| FEEDONLY
-  G5 -->|yes| G6{"6 · Already had one from<br/>Jesse within 2 hours?"}
+  G4 -->|no| FEEDONLY
+  G4 -->|yes| ROW["Inbox row created"]
 
-  G6 -->|yes| FEEDONLY
-  G6 -->|no| ROW["Inbox row created"]
-
-  ROW --> G7{"7 · Push on and a<br/>device registered?"}
-  G7 -->|yes| PING["Row plus a ping"]
-  G7 -->|no| ROWONLY["Row only — waiting when they look"]
+  ROW --> G5{"5 · Push on and a<br/>device registered?"}
+  G5 -->|yes| PING["Row plus a ping"]
+  G5 -->|no| ROWONLY["Row only — waiting when they look"]
 ```
 
 Read the right-hand outcomes downward and they are a complete list of every way a
-person can end up not hearing about a check-in. Only gate 7 concerns push; every
+person can end up not hearing about a check-in. Only gate 5 concerns push; every
 gate above it decides whether there is anything to deliver.
 
 ### 6.2 Full matrix — a friend as recipient
@@ -341,10 +342,21 @@ the question "was that one public?" is answerable after the fact.
 
 ### 6.6 Check-out — how a session ends
 
-Arriving has an audience. Leaving does not. **Nobody but the arriver is ever
-told about a check-out**, so gates 1 to 7 have no work to do. R2 applies in
-full: every exit writes the arriver their own row, stating the visibility the
-session ran at, how many people were told when it started, and how it ended.
+Arriving has an audience. Leaving does not, and the reason is worth stating
+plainly: **a check-out notice is retroactive.** "Jesse left Jaycee Park" is
+information nobody can act on — the whole value of a check-in notice is *people
+are there now, come play*. A departure notice is the opposite of that.
+
+So **nobody but the arriver is ever told about a check-out.** The gate cascade
+does not run; there is no audience to gate. Friends simply see the session end
+on the court feed. R2 still applies in full: every exit writes the arriver their
+own row, stating the visibility the session ran at, how many people were told
+when it started, and how it ended.
+
+There is exactly one check-out notice worth sending, and it goes to the person
+leaving: the **still here?** prompt, before the backstop closes a session they
+may not have meant to end. That one is actionable — tapping it keeps them
+checked in.
 
 There are four exits, and today they do not behave alike.
 
@@ -362,24 +374,41 @@ gone home. Presence is the product's core claim, which makes this a correctness
 problem rather than tidying. See gap G4.
 
 One backstop window, not two. A check-in should end automatically after a single
-fixed period regardless of how it began — see decision D1.
+fixed period regardless of how it began — see decision D1. That window is also
+the whole answer to stale presence: a player who walks off without tapping out
+is cleaned up by it, which is why check-out needs no further machinery.
 
 ---
 
-## 7. Gaps logged
+## 7. Not part of the flow
+
+These exist in the database and change who gets notified, but none of them is
+*product*: no player chooses them, and no player could explain them. They are
+recorded here, outside §6, so that §6 stays a statement of intent. The gap
+analysis must account for all three, because the code implements them.
+
+| # | Mechanism | Why it is not a gate |
+|---|---|---|
+| **N1** | **Hidden accounts and test courts.** `account_tag` in (`TEST`, `REVIEWER`) and `courts.is_test` are RLS-hidden from ordinary players (`20261008120000:159,165`). | Test infrastructure that lets real testing happen in production. It sits underneath the model, not inside it as a step. |
+| **N2** | **The two-hour per-friend cap** (`20261012180000:511-517`). | An anti-spam rate limit against someone re-checking-in all afternoon. The right guard to have, but not a rule about who should hear from whom. |
+| **N3** | **Two columns named `push_notifications_enabled`.** `profiles` (default **false**) is live and read by the push sender; `user_settings` (default **true**) is read by nothing. | A defect, not a design. Anything touching the push setting must name `profiles`. |
+
+---
+
+## 8. Gaps logged
 
 Things this model names that the product does not have. Logged, not designed.
 
 | # | Gap |
 |---|---|
 | **G1** | **Court subscriptions do not exist.** There is no way for a stranger to be told about a public check-in, because following a court is not built: no table, no settings surface, no notification type. §6.3 is complete without it, and nothing in this spec depends on it. Parked. |
-| **G2** | **No "inbox, not phone" option for friends' check-ins.** Turning the preference off stops the row at gate 5. There is no setting that keeps the row and drops only the ping. R1 says push governs the channel rather than the content, so this may be correct, but it is a real hole in the settings surface. |
-| **G3** | **"Share my check-ins" is stored as an auto-check-in setting** (`share_auto_check_ins`) but governs gate 4 for every check-in in this model. It is an account-level broadcast switch and should be named as one. |
+| **G2** | **No "inbox, not phone" option for friends' check-ins.** Turning the preference off stops the row at gate 4. There is no setting that keeps the row and drops only the ping. R1 says push governs the channel rather than the content, so this may be correct, but it is a real hole in the settings surface. |
+| **G3** | **"Share my check-ins" is stored as an auto-check-in setting** (`share_auto_check_ins`) but governs gate 3 for every check-in in this model. It is an account-level broadcast switch and should be named as one. |
 | **G4** | **Walking away does not end a manual check-in.** The geofence exit closes automatic check-ins only (`source = 'auto'`), so a tapped check-in can sit on the court feed for up to 45 minutes after the player has left. |
 | **G5** | **Three of the four exits are silent.** Only the backstop timer writes anything when a session ends. Tapping out, leaving the circle and changing your local court all close the check-in without a word, leaving the player's own history with arrivals that have no matching departures. |
 | **G6** | **Changing your visibility does not rewrite the past.** Visibility is stamped onto each check-in at creation, so switching the account setting to Friends leaves yesterday's public check-ins public. Defensible as a record of what was true at the time, but a player switching to Private may expect the opposite, and nothing in the app says which it is. |
 
-## 8. Decisions needed
+## 9. Decisions needed
 
 These block the gap analysis, because the spec cannot be diffed against the
 database until they are settled.
@@ -391,7 +420,7 @@ database until they are settled.
 
 ---
 
-## 9. Relationship to other documents
+## 10. Relationship to other documents
 
 - `ELO_AND_NOTIFICATIONS.md` is the notification product contract and already
   states the rule this spec builds on: *"The durable Supabase inbox is source
