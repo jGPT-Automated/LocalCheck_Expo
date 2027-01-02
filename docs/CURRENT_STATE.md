@@ -48,11 +48,25 @@ your visibility does not rewrite past check-ins) from
 split — Jesse has said it should be one; D2: whether Silence also hides the
 court feed entry). Only D1 and D2 block the gap analysis.
 
-Its who-hears-about-it cascade is eight gates, walked per recipient: self,
-blocked, hidden account, visibility, sharing-and-not-silenced, the recipient's
-own alert preference, the two-hour per-friend cap, and finally push plus a
-registered device — which decides only whether a ping accompanies the row,
-never whether the row exists. A rendered version of the model is at
+Its who-hears-about-it cascade is **six** gates, walked per recipient: self,
+blocked, visibility, the arriver's sharing-and-not-silenced, the recipient's own
+alert preference, and finally push plus a registered device — which decides only
+whether a ping accompanies the row, never whether the row exists.
+
+The spec states **intent**, so mechanisms that exist in the code but that no
+player chooses are deliberately not gates. Hidden accounts and test courts
+(`account_tag`, `courts.is_test`) are test infrastructure; the two-hour
+per-friend cap is an anti-spam rate limit; the duplicate
+`push_notifications_enabled` column is a defect. All three are recorded in a
+separate section, §7 "Not part of the flow", because the gap analysis has to
+account for everything the code does even though the flow should not describe
+them.
+
+Check-out notifies nobody but the arriver, and the reason is now stated: a
+departure notice is retroactive, and the value of a check-in notice is that
+people are there *now*. The one check-out notice worth sending is the "still
+here?" prompt to the person leaving, before the backstop ends a session they did
+not mean to end. That backstop is also the whole answer to stale presence. A rendered version of the model is at
 <https://claude.ai/artifact/RCMxbsh8UfqAGEGVPtpaJw>; the repo file is the
 source of truth.
 
