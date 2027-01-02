@@ -1,5 +1,50 @@
 # Current state
 
+## January 2 — check-in visibility and notification flow spec
+
+Docs only. No application, migration or Edge Function change; nothing was
+deployed and no production data was touched.
+
+Added `docs/product/CHECK_IN_VISIBILITY.md`, a **proposed, not implemented**
+product spec for what a check-in should do: feed visibility, who is notified,
+and the automatic grace window. It is written to be diffed against the
+database; the gap analysis against current behaviour is a separate pass and is
+deliberately not in that file. `docs/product/README.md` lists it sixth in the
+read order, and `docs/product/ELO_AND_NOTIFICATIONS.md` now points to it.
+
+The spec rests on three independent channels — feed (who can see it), inbox
+(who is told), phone (who is interrupted) — and three rules: the push setting
+affects only the phone, the arriver always gets their own inbox row stating the
+visibility it was posted at, and visibility and notification are separate
+decisions. It defines the actors, a fixed cast for the scenario tables, both
+timelines, the Cancel and Silence grace-window actions, and full matrices for a
+friend, a non-friend and the arriver.
+
+Five open product decisions are recorded there and block the gap analysis.
+Two need Jesse: whether the automatic check-out backstop stays split at 45
+minutes for manual and 90 for automatic (he has said it should not), and
+whether Silence also hides the court feed entry.
+
+Two facts established while writing it, both read from source:
+- **Court notification subscriptions do not exist.** No table, no app code.
+  `public.subscriptions` is the RevenueCat billing table and is unrelated. The
+  spec records the feature as not built rather than assuming it.
+- **`push_notifications_enabled` exists on two tables.**
+  `profiles.push_notifications_enabled` (`not null default false`, added
+  `20260801125939_notifications_push_run_invites.sql:23`) is the live one that
+  `send-notification` and `register_push_token` read.
+  `user_settings.push_notifications_enabled` (`not null default true`,
+  `20260723034433_v2_core_schema.sql:78`) sits in a table that **no app code
+  reads** — `grep -rn "user_settings" --include=*.ts --include=*.tsx .` returns
+  nothing — alongside `game_alerts_enabled`, `check_in_reminders_enabled` and
+  `haptics_enabled`, all equally unread. Any future task touching the push
+  setting must name `profiles` explicitly, or it will appear to succeed while
+  changing nothing. Disposition of `user_settings` is not decided here.
+
+`pnpm check:release` was **not run**, at Jesse's explicit instruction for this
+stretch of work. The change is three Markdown files and no code path is
+affected.
+
 ## December 22 (follow-up) — proper flex/font metrics & sheet gesture fix
 
 **Build 48 (`1.0.4 (48)`, run `51160784366`, commit `100c639`)** succeeded and
